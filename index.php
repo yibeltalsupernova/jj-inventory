@@ -4,8 +4,8 @@ require_once __DIR__.'/config/config.php';
 try {
     if ((int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) go('setup.php');
 } catch (Throwable $x) {
-    http_response_code(503);
-    exit('Database is not ready. Import database/schema.sql into your EthioDeploy MySQL database, then refresh this page.');
+    http_response_code(200);
+    exit('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JJ Inventory setup</title></head><body style="font-family:Arial,sans-serif;max-width:680px;margin:10vh auto;padding:24px"><h1>Database setup required</h1><p>Add the EthioDeploy MySQL addon, then import <code>database/schema.sql</code> using the Database tab. Refresh this page after the import completes.</p></body></html>');
 }
 if(isset($_SESSION['user_id'])) go('app.php?page=dashboard');
 $error='';

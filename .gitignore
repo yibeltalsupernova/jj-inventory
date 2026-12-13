@@ -1,0 +1,18 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+config/config.local.php
+
+# Runtime data and backups
+*.log
+*.sql.gz
+*.dump
+/backups/
+/backup/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

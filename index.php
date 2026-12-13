@@ -1,6 +1,13 @@
 <?php
-session_start();require_once __DIR__.'/config/config.php';
-if(isset($_SESSION['user_id']))go('app.php?page=dashboard');
+session_start();
+require_once __DIR__.'/config/config.php';
+try {
+    if ((int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) go('setup.php');
+} catch (Throwable $x) {
+    http_response_code(503);
+    exit('Database is not ready. Import database/schema.sql into your EthioDeploy MySQL database, then refresh this page.');
+}
+if(isset($_SESSION['user_id'])) go('app.php?page=dashboard');
 $error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  $q=db()->prepare("SELECT * FROM users WHERE username=? AND active=1 LIMIT 1");$q->execute([trim($_POST['username']??'')]);$u=$q->fetch();

@@ -1,0 +1,104 @@
+(function(){
+  window.toggleSidebar=function(){document.getElementById('side').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('show')};
+  window.closeSidebar=function(){document.getElementById('side').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('show')};
+  var lang=localStorage.getItem('nova_lang')||'en', helpOn=localStorage.getItem('nova_help')!=='off';
+  function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt)lt.textContent=lang==='am'?'አማ / EN':'EN / አማ';var ht=document.getElementById('helpToggle');if(ht)ht.textContent=helpOn?'ⓘ Help':'ⓘ Help Off';}
+  document.addEventListener('click',function(e){if(e.target.closest('#languageToggle')){lang=lang==='en'?'am':'en';localStorage.setItem('nova_lang',lang);applyPrefs()}if(e.target.closest('#helpToggle')){helpOn=!helpOn;localStorage.setItem('nova_help',helpOn?'on':'off');applyPrefs()}if(e.target.closest('.sidebar .nav-link')&&window.innerWidth<=850)closeSidebar()});
+
+  document.querySelectorAll('.alert').forEach(function(x){setTimeout(function(){x.remove()},5000)});
+
+  var help={
+    sku:'A unique stock keeping unit or manufacturer part number used to identify this spare part.',
+    name:'Enter the clear name of the spare part, for example: Toyota Corolla Oil Filter.',
+    barcode:'Optional barcode scanned from the product package.',
+    category:'Group the part into a category such as Engine, Electrical, Body, Brake or Suspension.',
+    brand:'Manufacturer or brand of the spare part, for example Toyota, Bosch or SKF.',
+    unit:'The unit used to count the item, such as pcs, set, litre, box or pair.',
+    purchase_price:'The cost paid to acquire one unit from the supplier. Use numbers only.',
+    selling_price:'The normal retail selling price for one unit.',
+    wholesale_price:'The discounted price used for bulk or wholesale customers.',
+    reorder_level:'When available stock reaches this level, the item is flagged as low stock.',
+    min_stock:'The minimum quantity you want to keep available in the warehouse.',
+    max_stock:'The maximum quantity you normally want to keep in stock.',
+    description:'Additional details such as specifications, dimensions, material, cross-reference numbers or usage notes.',
+    product_id:'Select the spare part affected by this transaction.',
+    type:'Choose STOCK IN when adding stock or STOCK OUT when issuing/selling stock.',
+    quantity:'Enter the exact quantity being received, issued, transferred or counted.',
+    reference:'Document number, invoice number, supplier reference or reason for the movement.',
+    warehouse_id:'Select the warehouse where the physical count will be performed.',
+    from:'The warehouse from which stock will be moved.',
+    to:'The warehouse receiving the transferred stock.',
+    party_id:'Enter the customer or supplier record ID associated with this payment.',
+    method:'Select how the payment was made, such as Cash, Bank or Mobile Money.',
+    notes:'Optional internal notes that provide context for this record.',
+    amount:'The monetary value of the expense or payment.',
+    category_expense:'Classify the expense, for example Rent, Transport, Utilities or Salary.',
+    make:'Vehicle manufacturer, for example Toyota, Isuzu or Hyundai.',
+    model:'Vehicle model, for example Corolla, D-Max or Tucson.',
+    year:'Manufacturing model year of the vehicle.',
+    engine:'Engine size, code or fuel type used to identify compatibility.',
+    transmission:'Transmission type, for example Manual, Automatic or CVT.',
+    code:'A short unique code for the warehouse.',
+    address:'Physical address or location of the customer, supplier, warehouse or shop.',
+    tax_no:'Tax identification number of the supplier or customer, if applicable.',
+    payment_terms:'Agreed payment conditions, for example Cash, 30 days or 50% deposit.',
+    username:'A unique name used by the employee to sign in.',
+    password:'A strong password used to protect the account.',
+    new_password:'Enter the replacement password for this user.',
+    role:'Controls what the user is allowed to access and manage in the system.',
+    email:'Optional email address for communication and records.',
+    phone:'Telephone number used to contact the person or business.',
+    search:'Type a keyword to filter the displayed records.',
+    q:'Search by SKU, product name or barcode.',
+    items:'Enter the quantity physically counted for this product. The system compares it with the recorded quantity.'
+  };
+  function keyFor(el){
+    var n=(el.getAttribute('name')||'').replace(/^items\[.*\]$/,'items');
+    if(n==='category' && el.closest('form') && /expense/i.test(el.closest('form').textContent||'')) return 'category_expense';
+    return n || (el.getAttribute('placeholder')||'').toLowerCase().split(/[ /]/)[0];
+  }
+  document.querySelectorAll('form').forEach(function(form){
+    form.querySelectorAll('input:not([type=hidden]), select, textarea').forEach(function(el){
+      if(el.dataset.helpReady) return;
+      el.dataset.helpReady='1';
+      var key=keyFor(el), text=help[key] || ('Enter the '+((el.getAttribute('placeholder')||el.getAttribute('name')||'value').replace(/[_-]/g,' '))+'.');
+      var wrap=document.createElement('div'); wrap.className='field-help';
+      el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
+      var label=document.createElement('label'); label.className='field-label';
+      var raw=el.getAttribute('placeholder') || el.getAttribute('name') || 'Field';
+      raw=raw.replace(/^items\[.*\]$/,'Physical quantity').replace(/[_-]/g,' ');
+      label.textContent=raw.charAt(0).toUpperCase()+raw.slice(1);
+      label.htmlFor=el.id || ('field_'+Math.random().toString(36).slice(2)); el.id=label.htmlFor;
+      wrap.insertBefore(label,el);
+      var small=document.createElement('small'); small.className='field-description'; small.textContent=text;
+      wrap.appendChild(small);
+      el.title=text;
+    });
+  });
+
+
+  document.querySelectorAll('.nav-accordion').forEach(function(btn){
+    var panel=document.getElementById(btn.dataset.accordion);
+    var key='nova_accordion_'+btn.dataset.accordion;
+    var open=localStorage.getItem(key)!=='off';
+    function render(){btn.classList.toggle('collapsed',!open); if(panel)panel.hidden=!open;}
+    btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render()}); render();
+  });
+  document.querySelectorAll('.data-tools').forEach(function(box,i){
+    if(box.dataset.accordionReady)return;
+    box.dataset.accordionReady='1';
+    var original=Array.from(box.children);
+    var head=document.createElement('button');
+    head.type='button'; head.className='data-tools-toggle';
+    head.innerHTML='<span>⇅</span><span>Data Management</span><b>⌄</b>';
+    var content=document.createElement('div'); content.className='data-tools-content';
+    original.forEach(function(child){content.appendChild(child);});
+    box.replaceChildren(head,content);
+    var open=localStorage.getItem('nova_data_tools_'+i)==='on';
+    function render(){head.classList.toggle('collapsed',!open);content.hidden=!open;}
+    head.addEventListener('click',function(){open=!open;localStorage.setItem('nova_data_tools_'+i,open?'on':'off');render();});
+    render();
+  });
+
+  applyPrefs();
+})();

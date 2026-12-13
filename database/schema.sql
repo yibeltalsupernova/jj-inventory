@@ -1,9 +1,4 @@
-CREATE DATABASE IF NOT EXISTS spareparts CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE spareparts; SET FOREIGN_KEY_CHECKS=0;
-DROP TABLE IF EXISTS audit_logs,settings,payments,expenses,stock_counts,stock_count_items,stock_transfers,stock_transfer_items,customer_returns,supplier_returns,sale_items,sales,purchase_items,purchases,product_vehicle,vehicles,stock_movements,stock,locations,bins,shelves,racks,sections,warehouses,products,categories,brands,suppliers,customers,users;
-SET FOREIGN_KEY_CHECKS=1;
 CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(80) UNIQUE NOT NULL,password VARCHAR(255) NOT NULL,name VARCHAR(150) NOT NULL,role ENUM('admin','manager','storekeeper','salesperson') DEFAULT 'salesperson',active TINYINT(1) DEFAULT 1,deleted_at DATETIME NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-INSERT INTO users(username,password,name,role)VALUES('admin','$2y$12$ikyJEv2.3Ws5/BXJXEZj3u5MlLSZtASbE5prKMccMWUJpr1yN/wmK','Administrator','admin');
 CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
 CREATE TABLE brands(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
 CREATE TABLE products(id INT AUTO_INCREMENT PRIMARY KEY,sku VARCHAR(80) UNIQUE NOT NULL,name VARCHAR(180) NOT NULL,barcode VARCHAR(100),category VARCHAR(120),brand VARCHAR(120),unit VARCHAR(30) DEFAULT 'pcs',purchase_price DECIMAL(14,2) DEFAULT 0,selling_price DECIMAL(14,2) DEFAULT 0,wholesale_price DECIMAL(14,2) DEFAULT 0,reorder_level DECIMAL(14,2) DEFAULT 5,min_stock DECIMAL(14,2) DEFAULT 0,max_stock DECIMAL(14,2) DEFAULT 100,description TEXT,active TINYINT(1) DEFAULT 1,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(barcode));

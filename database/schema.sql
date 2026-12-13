@@ -1,0 +1,47 @@
+CREATE DATABASE IF NOT EXISTS spareparts CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE spareparts; SET FOREIGN_KEY_CHECKS=0;
+DROP TABLE IF EXISTS audit_logs,settings,payments,expenses,stock_counts,stock_count_items,stock_transfers,stock_transfer_items,customer_returns,supplier_returns,sale_items,sales,purchase_items,purchases,product_vehicle,vehicles,stock_movements,stock,locations,bins,shelves,racks,sections,warehouses,products,categories,brands,suppliers,customers,users;
+SET FOREIGN_KEY_CHECKS=1;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(80) UNIQUE NOT NULL,password VARCHAR(255) NOT NULL,name VARCHAR(150) NOT NULL,role ENUM('admin','manager','storekeeper','salesperson') DEFAULT 'salesperson',active TINYINT(1) DEFAULT 1,deleted_at DATETIME NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO users(username,password,name,role)VALUES('admin','$2y$12$ikyJEv2.3Ws5/BXJXEZj3u5MlLSZtASbE5prKMccMWUJpr1yN/wmK','Administrator','admin');
+CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
+CREATE TABLE brands(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
+CREATE TABLE products(id INT AUTO_INCREMENT PRIMARY KEY,sku VARCHAR(80) UNIQUE NOT NULL,name VARCHAR(180) NOT NULL,barcode VARCHAR(100),category VARCHAR(120),brand VARCHAR(120),unit VARCHAR(30) DEFAULT 'pcs',purchase_price DECIMAL(14,2) DEFAULT 0,selling_price DECIMAL(14,2) DEFAULT 0,wholesale_price DECIMAL(14,2) DEFAULT 0,reorder_level DECIMAL(14,2) DEFAULT 5,min_stock DECIMAL(14,2) DEFAULT 0,max_stock DECIMAL(14,2) DEFAULT 100,description TEXT,active TINYINT(1) DEFAULT 1,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(barcode));
+CREATE TABLE warehouses(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(150) NOT NULL,code VARCHAR(50) UNIQUE NOT NULL,address VARCHAR(255));
+CREATE TABLE sections(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
+CREATE TABLE racks(id INT AUTO_INCREMENT PRIMARY KEY,section_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(section_id) REFERENCES sections(id));
+CREATE TABLE shelves(id INT AUTO_INCREMENT PRIMARY KEY,rack_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(rack_id) REFERENCES racks(id));
+CREATE TABLE bins(id INT AUTO_INCREMENT PRIMARY KEY,shelf_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(shelf_id) REFERENCES shelves(id));
+CREATE TABLE locations(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT NOT NULL,section_id INT NULL,rack_id INT NULL,shelf_id INT NULL,bin_id INT NULL,code VARCHAR(100),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
+CREATE TABLE stock(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT NOT NULL,warehouse_id INT NOT NULL,quantity DECIMAL(14,2) DEFAULT 0,UNIQUE KEY uq_stock(product_id,warehouse_id),FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
+CREATE TABLE stock_movements(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT NOT NULL,type ENUM('IN','OUT','ADJUST','TRANSFER') NOT NULL,quantity DECIMAL(14,2) NOT NULL,before_qty DECIMAL(14,2) DEFAULT 0,after_qty DECIMAL(14,2) DEFAULT 0,reference VARCHAR(150),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(user_id) REFERENCES users(id),INDEX(created_at));
+CREATE TABLE suppliers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(180) NOT NULL,phone VARCHAR(50),email VARCHAR(150),address VARCHAR(255),tax_no VARCHAR(100),payment_terms VARCHAR(100),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE customers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(180) NOT NULL,phone VARCHAR(50),email VARCHAR(150),address VARCHAR(255),credit_limit DECIMAL(14,2) DEFAULT 0,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE vehicles(id INT AUTO_INCREMENT PRIMARY KEY,make VARCHAR(100) NOT NULL,model VARCHAR(100) NOT NULL,year INT,engine VARCHAR(100),transmission VARCHAR(100),notes TEXT);
+CREATE TABLE product_vehicle(product_id INT NOT NULL,vehicle_id INT NOT NULL,PRIMARY KEY(product_id,vehicle_id),FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(vehicle_id) REFERENCES vehicles(id));
+CREATE TABLE purchases(id INT AUTO_INCREMENT PRIMARY KEY,purchase_no VARCHAR(80) UNIQUE NOT NULL,supplier_id INT,total DECIMAL(14,2) DEFAULT 0,payment_status ENUM('Unpaid','Partial','Paid') DEFAULT 'Unpaid',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(supplier_id) REFERENCES suppliers(id),FOREIGN KEY(user_id) REFERENCES users(id));
+CREATE TABLE purchase_items(id INT AUTO_INCREMENT PRIMARY KEY,purchase_id INT NOT NULL,product_id INT NOT NULL,quantity DECIMAL(14,2),unit_cost DECIMAL(14,2),FOREIGN KEY(purchase_id) REFERENCES purchases(id),FOREIGN KEY(product_id) REFERENCES products(id));
+CREATE TABLE supplier_returns(id INT AUTO_INCREMENT PRIMARY KEY,purchase_id INT,product_id INT,quantity DECIMAL(14,2),reason VARCHAR(255),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE sales(id INT AUTO_INCREMENT PRIMARY KEY,invoice_no VARCHAR(80) UNIQUE NOT NULL,customer_id INT NULL,subtotal DECIMAL(14,2) DEFAULT 0,discount DECIMAL(14,2) DEFAULT 0,tax DECIMAL(14,2) DEFAULT 0,total DECIMAL(14,2) DEFAULT 0,payment_method VARCHAR(50),payment_status ENUM('Unpaid','Partial','Paid') DEFAULT 'Paid',notes TEXT,user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(customer_id) REFERENCES customers(id),FOREIGN KEY(user_id) REFERENCES users(id));
+CREATE TABLE sale_items(id INT AUTO_INCREMENT PRIMARY KEY,sale_id INT NOT NULL,product_id INT NOT NULL,quantity DECIMAL(14,2),unit_price DECIMAL(14,2),cost_price DECIMAL(14,2),FOREIGN KEY(sale_id) REFERENCES sales(id),FOREIGN KEY(product_id) REFERENCES products(id));
+CREATE TABLE customer_returns(id INT AUTO_INCREMENT PRIMARY KEY,sale_id INT,product_id INT,quantity DECIMAL(14,2),reason VARCHAR(255),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,type ENUM('customer','supplier') NOT NULL,party_id INT,amount DECIMAL(14,2),method VARCHAR(50),reference VARCHAR(100),notes VARCHAR(255),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE expenses(id INT AUTO_INCREMENT PRIMARY KEY,description VARCHAR(255),amount DECIMAL(14,2),category VARCHAR(100),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE stock_counts(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT,count_date DATE,status ENUM('Draft','Approved') DEFAULT 'Draft',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE stock_count_items(id INT AUTO_INCREMENT PRIMARY KEY,count_id INT,product_id INT,system_qty DECIMAL(14,2),physical_qty DECIMAL(14,2),difference DECIMAL(14,2));
+CREATE TABLE stock_transfers(id INT AUTO_INCREMENT PRIMARY KEY,from_warehouse INT,to_warehouse INT,status ENUM('Draft','Completed') DEFAULT 'Draft',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE stock_transfer_items(id INT AUTO_INCREMENT PRIMARY KEY,transfer_id INT,product_id INT,quantity DECIMAL(14,2));
+CREATE TABLE audit_logs(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT,action VARCHAR(100),entity VARCHAR(100),entity_id INT,details TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(created_at));
+CREATE TABLE settings(id INT AUTO_INCREMENT PRIMARY KEY,setting_key VARCHAR(100) UNIQUE NOT NULL,setting_value TEXT);
+INSERT INTO warehouses(name,code,address)VALUES('Main Store','MAIN','');
+INSERT INTO categories(name)VALUES('Filters'),('Brake System'),('Engine'),('Electrical'),('Suspension'),('Body');
+INSERT INTO brands(name)VALUES('Toyota'),('Isuzu'),('Nissan'),('Hyundai'),('NGK'),('Generic');
+INSERT INTO suppliers(name,phone,address,payment_terms)VALUES('Starter Supplier','','','Cash');
+INSERT INTO customers(name,phone,address,credit_limit)VALUES('Walk-in Customer','','',0);
+INSERT INTO products(sku,name,barcode,category,brand,unit,purchase_price,selling_price,wholesale_price,reorder_level,min_stock,max_stock,description)VALUES
+('OF-001','Engine Oil Filter','','Filters','Generic','pcs',250,400,350,10,5,100,'Starter sample'),
+('BP-001','Front Brake Pad','','Brake System','Toyota','set',1200,1650,1500,5,2,50,'Starter sample'),
+('SP-001','Spark Plug','','Engine','NGK','pcs',180,300,260,10,5,100,'Starter sample');
+INSERT INTO stock(product_id,warehouse_id,quantity)VALUES(1,1,20),(2,1,12),(3,1,35);
+INSERT INTO vehicles(make,model,year,engine,transmission,notes)VALUES('Toyota','Corolla',2009,'1.6L','Automatic','Example'),('Toyota','Hilux',2015,'2.5L','Manual','Example'),('Isuzu','NPR',2018,'4HK1','Manual','Example'),('Nissan','Sunny',2012,'1.5L','Automatic','Example');
+INSERT INTO settings(setting_key,setting_value)VALUES('shop_name','Spare Parts Shop'),('shop_phone',''),('shop_address',''),('currency','ETB'),('tax_rate','0'),('shop_logo',''),('invoice_footer','Thank you for your business!');

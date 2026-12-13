@@ -8,9 +8,9 @@ This branch is prepared for EthioDeploy's PHP + Nginx hosting. EthioDeploy serve
 
 1. Sign in to [EthioDeploy](https://ethiodeploy.com/) with GitHub.
 2. Authorize the EthioDeploy GitHub App for **yibeltalsupernova/jj-inventory**.
-3. Create a PHP project from this repository and select the **ethiDeploy-ready** branch.
+3. Create a PHP project from this repository and select the branch configured for deployment. This project's current EthioDeploy connection is using **main**.
 4. In the project's **Addons** tab, add a managed **MySQL** database. EthioDeploy injects its connection URL as `DATABASE_URL`; the application reads it automatically.
-5. Import `database/schema.sql` into the provisioned database using EthioDeploy's Database tab / SQL import. The schema deliberately contains no `CREATE DATABASE`, `USE`, or hard-coded default admin account.
+5. Import `database/schema.sql` into the new, empty provisioned database using EthioDeploy's Database tab / SQL import. The schema creates the application's tables, uses whole-number stock quantities, includes the `Rejected` stock-count status, and does not create a default administrator or fake product/sales records. Do not run it again over a database that already contains business data.
 6. Open the project's HTTPS URL. If the schema is imported and the database has no users, the app routes to one-time administrator setup.
 7. Create a unique username and a strong password (at least 12 characters), then sign in.
 
@@ -23,6 +23,13 @@ EthioDeploy redeploys on every push to the connected branch. Its MySQL addon is 
 - App-container files are wiped on every deployment. Uploaded shop logos are not persistent on this free setup; re-upload after a deploy or add object storage on a suitable paid plan.
 - Use this hosted copy as a demonstration/test instance only. Do not enter real customer, supplier, employee, or financial records until the application has received a complete security and operational review.
 - Never share your `DATABASE_URL`, administrator password, or database exports.
+
+## Database and operational notes
+
+- The `expenses` table and CSV import/export fields use the same columns as the expense screen: `description`, `amount`, and `category`.
+- User accounts are created and managed inside the application; CSV import deliberately does not import user credentials.
+- Inventory, sale, purchase, and physical-count quantities are whole units. Prices and money remain decimal values.
+- The GitHub Actions PHP syntax workflow runs on pushes to `main` and `ethiDeploy-ready`.
 
 ## Local XAMPP setup
 

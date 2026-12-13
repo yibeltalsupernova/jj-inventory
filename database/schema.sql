@@ -1,42 +1,346 @@
-CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(80) UNIQUE NOT NULL,password VARCHAR(255) NOT NULL,name VARCHAR(150) NOT NULL,role ENUM('admin','manager','storekeeper','salesperson') DEFAULT 'salesperson',active TINYINT(1) DEFAULT 1,deleted_at DATETIME NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
-CREATE TABLE brands(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL);
-CREATE TABLE products(id INT AUTO_INCREMENT PRIMARY KEY,sku VARCHAR(80) UNIQUE NOT NULL,name VARCHAR(180) NOT NULL,barcode VARCHAR(100),category VARCHAR(120),brand VARCHAR(120),unit VARCHAR(30) DEFAULT 'pcs',purchase_price DECIMAL(14,2) DEFAULT 0,selling_price DECIMAL(14,2) DEFAULT 0,wholesale_price DECIMAL(14,2) DEFAULT 0,reorder_level DECIMAL(14,2) DEFAULT 5,min_stock DECIMAL(14,2) DEFAULT 0,max_stock DECIMAL(14,2) DEFAULT 100,description TEXT,active TINYINT(1) DEFAULT 1,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(barcode));
-CREATE TABLE warehouses(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(150) NOT NULL,code VARCHAR(50) UNIQUE NOT NULL,address VARCHAR(255));
-CREATE TABLE sections(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
-CREATE TABLE racks(id INT AUTO_INCREMENT PRIMARY KEY,section_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(section_id) REFERENCES sections(id));
-CREATE TABLE shelves(id INT AUTO_INCREMENT PRIMARY KEY,rack_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(rack_id) REFERENCES racks(id));
-CREATE TABLE bins(id INT AUTO_INCREMENT PRIMARY KEY,shelf_id INT NOT NULL,name VARCHAR(120),FOREIGN KEY(shelf_id) REFERENCES shelves(id));
-CREATE TABLE locations(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT NOT NULL,section_id INT NULL,rack_id INT NULL,shelf_id INT NULL,bin_id INT NULL,code VARCHAR(100),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
-CREATE TABLE stock(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT NOT NULL,warehouse_id INT NOT NULL,quantity DECIMAL(14,2) DEFAULT 0,UNIQUE KEY uq_stock(product_id,warehouse_id),FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(warehouse_id) REFERENCES warehouses(id));
-CREATE TABLE stock_movements(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT NOT NULL,type ENUM('IN','OUT','ADJUST','TRANSFER') NOT NULL,quantity DECIMAL(14,2) NOT NULL,before_qty DECIMAL(14,2) DEFAULT 0,after_qty DECIMAL(14,2) DEFAULT 0,reference VARCHAR(150),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(user_id) REFERENCES users(id),INDEX(created_at));
-CREATE TABLE suppliers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(180) NOT NULL,phone VARCHAR(50),email VARCHAR(150),address VARCHAR(255),tax_no VARCHAR(100),payment_terms VARCHAR(100),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE customers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(180) NOT NULL,phone VARCHAR(50),email VARCHAR(150),address VARCHAR(255),credit_limit DECIMAL(14,2) DEFAULT 0,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE vehicles(id INT AUTO_INCREMENT PRIMARY KEY,make VARCHAR(100) NOT NULL,model VARCHAR(100) NOT NULL,year INT,engine VARCHAR(100),transmission VARCHAR(100),notes TEXT);
-CREATE TABLE product_vehicle(product_id INT NOT NULL,vehicle_id INT NOT NULL,PRIMARY KEY(product_id,vehicle_id),FOREIGN KEY(product_id) REFERENCES products(id),FOREIGN KEY(vehicle_id) REFERENCES vehicles(id));
-CREATE TABLE purchases(id INT AUTO_INCREMENT PRIMARY KEY,purchase_no VARCHAR(80) UNIQUE NOT NULL,supplier_id INT,total DECIMAL(14,2) DEFAULT 0,payment_status ENUM('Unpaid','Partial','Paid') DEFAULT 'Unpaid',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(supplier_id) REFERENCES suppliers(id),FOREIGN KEY(user_id) REFERENCES users(id));
-CREATE TABLE purchase_items(id INT AUTO_INCREMENT PRIMARY KEY,purchase_id INT NOT NULL,product_id INT NOT NULL,quantity DECIMAL(14,2),unit_cost DECIMAL(14,2),FOREIGN KEY(purchase_id) REFERENCES purchases(id),FOREIGN KEY(product_id) REFERENCES products(id));
-CREATE TABLE supplier_returns(id INT AUTO_INCREMENT PRIMARY KEY,purchase_id INT,product_id INT,quantity DECIMAL(14,2),reason VARCHAR(255),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE sales(id INT AUTO_INCREMENT PRIMARY KEY,invoice_no VARCHAR(80) UNIQUE NOT NULL,customer_id INT NULL,subtotal DECIMAL(14,2) DEFAULT 0,discount DECIMAL(14,2) DEFAULT 0,tax DECIMAL(14,2) DEFAULT 0,total DECIMAL(14,2) DEFAULT 0,payment_method VARCHAR(50),payment_status ENUM('Unpaid','Partial','Paid') DEFAULT 'Paid',notes TEXT,user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(customer_id) REFERENCES customers(id),FOREIGN KEY(user_id) REFERENCES users(id));
-CREATE TABLE sale_items(id INT AUTO_INCREMENT PRIMARY KEY,sale_id INT NOT NULL,product_id INT NOT NULL,quantity DECIMAL(14,2),unit_price DECIMAL(14,2),cost_price DECIMAL(14,2),FOREIGN KEY(sale_id) REFERENCES sales(id),FOREIGN KEY(product_id) REFERENCES products(id));
-CREATE TABLE customer_returns(id INT AUTO_INCREMENT PRIMARY KEY,sale_id INT,product_id INT,quantity DECIMAL(14,2),reason VARCHAR(255),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE payments(id INT AUTO_INCREMENT PRIMARY KEY,type ENUM('customer','supplier') NOT NULL,party_id INT,amount DECIMAL(14,2),method VARCHAR(50),reference VARCHAR(100),notes VARCHAR(255),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE expenses(id INT AUTO_INCREMENT PRIMARY KEY,description VARCHAR(255),amount DECIMAL(14,2),category VARCHAR(100),user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE stock_counts(id INT AUTO_INCREMENT PRIMARY KEY,warehouse_id INT,count_date DATE,status ENUM('Draft','Approved') DEFAULT 'Draft',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE stock_count_items(id INT AUTO_INCREMENT PRIMARY KEY,count_id INT,product_id INT,system_qty DECIMAL(14,2),physical_qty DECIMAL(14,2),difference DECIMAL(14,2));
-CREATE TABLE stock_transfers(id INT AUTO_INCREMENT PRIMARY KEY,from_warehouse INT,to_warehouse INT,status ENUM('Draft','Completed') DEFAULT 'Draft',user_id INT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE stock_transfer_items(id INT AUTO_INCREMENT PRIMARY KEY,transfer_id INT,product_id INT,quantity DECIMAL(14,2));
-CREATE TABLE audit_logs(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT,action VARCHAR(100),entity VARCHAR(100),entity_id INT,details TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(created_at));
-CREATE TABLE settings(id INT AUTO_INCREMENT PRIMARY KEY,setting_key VARCHAR(100) UNIQUE NOT NULL,setting_value TEXT);
-INSERT INTO warehouses(name,code,address)VALUES('Main Store','MAIN','');
-INSERT INTO categories(name)VALUES('Filters'),('Brake System'),('Engine'),('Electrical'),('Suspension'),('Body');
-INSERT INTO brands(name)VALUES('Toyota'),('Isuzu'),('Nissan'),('Hyundai'),('NGK'),('Generic');
-INSERT INTO suppliers(name,phone,address,payment_terms)VALUES('Starter Supplier','','','Cash');
-INSERT INTO customers(name,phone,address,credit_limit)VALUES('Walk-in Customer','','',0);
-INSERT INTO products(sku,name,barcode,category,brand,unit,purchase_price,selling_price,wholesale_price,reorder_level,min_stock,max_stock,description)VALUES
-('OF-001','Engine Oil Filter','','Filters','Generic','pcs',250,400,350,10,5,100,'Starter sample'),
-('BP-001','Front Brake Pad','','Brake System','Toyota','set',1200,1650,1500,5,2,50,'Starter sample'),
-('SP-001','Spark Plug','','Engine','NGK','pcs',180,300,260,10,5,100,'Starter sample');
-INSERT INTO stock(product_id,warehouse_id,quantity)VALUES(1,1,20),(2,1,12),(3,1,35);
-INSERT INTO vehicles(make,model,year,engine,transmission,notes)VALUES('Toyota','Corolla',2009,'1.6L','Automatic','Example'),('Toyota','Hilux',2015,'2.5L','Manual','Example'),('Isuzu','NPR',2018,'4HK1','Manual','Example'),('Nissan','Sunny',2012,'1.5L','Automatic','Example');
-INSERT INTO settings(setting_key,setting_value)VALUES('shop_name','Spare Parts Shop'),('shop_phone',''),('shop_address',''),('currency','ETB'),('tax_rate','0'),('shop_logo',''),('invoice_footer','Thank you for your business!');
+-- JJ ERP initial schema for MySQL 8.0+
+-- Import only into a new, empty database. Quantities are whole units.
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS=0;
+
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(80) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  role ENUM('admin','manager','storekeeper','salesperson') NOT NULL DEFAULT 'salesperson',
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  deleted_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE categories (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE brands (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE products (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(80) NOT NULL UNIQUE,
+  name VARCHAR(180) NOT NULL,
+  barcode VARCHAR(100) NULL,
+  category VARCHAR(120) NULL,
+  brand VARCHAR(120) NULL,
+  unit VARCHAR(30) NOT NULL DEFAULT 'pcs',
+  purchase_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  selling_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  wholesale_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  reorder_level INT UNSIGNED NOT NULL DEFAULT 5,
+  min_stock INT UNSIGNED NOT NULL DEFAULT 0,
+  max_stock INT UNSIGNED NOT NULL DEFAULT 100,
+  description TEXT NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_products_barcode (barcode),
+  INDEX idx_products_name (name),
+  INDEX idx_products_active (active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE warehouses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  code VARCHAR(50) NOT NULL UNIQUE,
+  address VARCHAR(255) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE sections (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  warehouse_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  CONSTRAINT fk_sections_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE racks (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  section_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  CONSTRAINT fk_racks_section FOREIGN KEY (section_id) REFERENCES sections(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE shelves (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  rack_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  CONSTRAINT fk_shelves_rack FOREIGN KEY (rack_id) REFERENCES racks(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE bins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  shelf_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  CONSTRAINT fk_bins_shelf FOREIGN KEY (shelf_id) REFERENCES shelves(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE locations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  warehouse_id INT UNSIGNED NOT NULL,
+  section_id INT UNSIGNED NULL,
+  rack_id INT UNSIGNED NULL,
+  shelf_id INT UNSIGNED NULL,
+  bin_id INT UNSIGNED NULL,
+  code VARCHAR(100) NULL,
+  CONSTRAINT fk_locations_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id),
+  CONSTRAINT fk_locations_section FOREIGN KEY (section_id) REFERENCES sections(id) ON DELETE SET NULL,
+  CONSTRAINT fk_locations_rack FOREIGN KEY (rack_id) REFERENCES racks(id) ON DELETE SET NULL,
+  CONSTRAINT fk_locations_shelf FOREIGN KEY (shelf_id) REFERENCES shelves(id) ON DELETE SET NULL,
+  CONSTRAINT fk_locations_bin FOREIGN KEY (bin_id) REFERENCES bins(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  product_id INT UNSIGNED NOT NULL,
+  warehouse_id INT UNSIGNED NOT NULL,
+  quantity INT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_stock_product_warehouse (product_id, warehouse_id),
+  CONSTRAINT fk_stock_product FOREIGN KEY (product_id) REFERENCES products(id),
+  CONSTRAINT fk_stock_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock_movements (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  product_id INT UNSIGNED NOT NULL,
+  type ENUM('IN','OUT','ADJUST','TRANSFER') NOT NULL,
+  quantity INT UNSIGNED NOT NULL,
+  before_qty INT UNSIGNED NOT NULL DEFAULT 0,
+  after_qty INT UNSIGNED NOT NULL DEFAULT 0,
+  reference VARCHAR(150) NULL,
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_stock_movements_created (created_at),
+  INDEX idx_stock_movements_product (product_id),
+  CONSTRAINT fk_stock_movements_product FOREIGN KEY (product_id) REFERENCES products(id),
+  CONSTRAINT fk_stock_movements_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE suppliers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(180) NOT NULL,
+  phone VARCHAR(50) NULL,
+  email VARCHAR(150) NULL,
+  address VARCHAR(255) NULL,
+  tax_no VARCHAR(100) NULL,
+  payment_terms VARCHAR(100) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE customers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(180) NOT NULL,
+  phone VARCHAR(50) NULL,
+  email VARCHAR(150) NULL,
+  address VARCHAR(255) NULL,
+  credit_limit DECIMAL(14,2) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE vehicles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  make VARCHAR(100) NOT NULL,
+  model VARCHAR(100) NOT NULL,
+  year SMALLINT UNSIGNED NULL,
+  engine VARCHAR(100) NULL,
+  transmission VARCHAR(100) NULL,
+  notes TEXT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE product_vehicle (
+  product_id INT UNSIGNED NOT NULL,
+  vehicle_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (product_id, vehicle_id),
+  CONSTRAINT fk_product_vehicle_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+  CONSTRAINT fk_product_vehicle_vehicle FOREIGN KEY (vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE purchases (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  purchase_no VARCHAR(80) NOT NULL UNIQUE,
+  supplier_id INT UNSIGNED NULL,
+  total DECIMAL(14,2) NOT NULL DEFAULT 0,
+  payment_status ENUM('Unpaid','Partial','Paid') NOT NULL DEFAULT 'Unpaid',
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_purchases_created (created_at),
+  CONSTRAINT fk_purchases_supplier FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL,
+  CONSTRAINT fk_purchases_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE purchase_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  purchase_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  quantity INT UNSIGNED NOT NULL,
+  unit_cost DECIMAL(14,2) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_purchase_items_purchase FOREIGN KEY (purchase_id) REFERENCES purchases(id) ON DELETE CASCADE,
+  CONSTRAINT fk_purchase_items_product FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE supplier_returns (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  purchase_id INT UNSIGNED NULL,
+  product_id INT UNSIGNED NULL,
+  quantity INT UNSIGNED NOT NULL DEFAULT 0,
+  reason VARCHAR(255) NULL,
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_supplier_returns_purchase FOREIGN KEY (purchase_id) REFERENCES purchases(id) ON DELETE SET NULL,
+  CONSTRAINT fk_supplier_returns_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
+  CONSTRAINT fk_supplier_returns_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE sales (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  invoice_no VARCHAR(80) NOT NULL UNIQUE,
+  customer_id INT UNSIGNED NULL,
+  subtotal DECIMAL(14,2) NOT NULL DEFAULT 0,
+  discount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  tax DECIMAL(14,2) NOT NULL DEFAULT 0,
+  total DECIMAL(14,2) NOT NULL DEFAULT 0,
+  payment_method VARCHAR(50) NULL,
+  payment_status ENUM('Unpaid','Partial','Paid') NOT NULL DEFAULT 'Paid',
+  notes TEXT NULL,
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_sales_created (created_at),
+  CONSTRAINT fk_sales_customer FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL,
+  CONSTRAINT fk_sales_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE sale_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sale_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  quantity INT UNSIGNED NOT NULL,
+  unit_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  cost_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_sale_items_sale FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sale_items_product FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE customer_returns (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  sale_id INT UNSIGNED NULL,
+  product_id INT UNSIGNED NULL,
+  quantity INT UNSIGNED NOT NULL DEFAULT 0,
+  reason VARCHAR(255) NULL,
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_customer_returns_sale FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE SET NULL,
+  CONSTRAINT fk_customer_returns_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
+  CONSTRAINT fk_customer_returns_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE payments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  type ENUM('customer','supplier') NOT NULL,
+  party_id INT UNSIGNED NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  method VARCHAR(50) NULL,
+  reference VARCHAR(100) NULL,
+  notes VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Column names intentionally match views/expenses.php and the CSV import/export map.
+CREATE TABLE expenses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  description VARCHAR(255) NOT NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  category VARCHAR(100) NULL,
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_expenses_created (created_at),
+  CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock_counts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  warehouse_id INT UNSIGNED NOT NULL,
+  count_date DATE NOT NULL,
+  status ENUM('Draft','Approved','Rejected') NOT NULL DEFAULT 'Draft',
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_stock_counts_status_created (status, created_at),
+  CONSTRAINT fk_stock_counts_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(id),
+  CONSTRAINT fk_stock_counts_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock_count_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  count_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  system_qty INT UNSIGNED NOT NULL DEFAULT 0,
+  physical_qty INT UNSIGNED NOT NULL DEFAULT 0,
+  difference INT NOT NULL DEFAULT 0,
+  CONSTRAINT fk_stock_count_items_count FOREIGN KEY (count_id) REFERENCES stock_counts(id) ON DELETE CASCADE,
+  CONSTRAINT fk_stock_count_items_product FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock_transfers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  from_warehouse INT UNSIGNED NOT NULL,
+  to_warehouse INT UNSIGNED NOT NULL,
+  status ENUM('Draft','Completed') NOT NULL DEFAULT 'Draft',
+  user_id INT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_stock_transfers_from FOREIGN KEY (from_warehouse) REFERENCES warehouses(id),
+  CONSTRAINT fk_stock_transfers_to FOREIGN KEY (to_warehouse) REFERENCES warehouses(id),
+  CONSTRAINT fk_stock_transfers_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE stock_transfer_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  transfer_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NOT NULL,
+  quantity INT UNSIGNED NOT NULL,
+  CONSTRAINT fk_stock_transfer_items_transfer FOREIGN KEY (transfer_id) REFERENCES stock_transfers(id) ON DELETE CASCADE,
+  CONSTRAINT fk_stock_transfer_items_product FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE audit_logs (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  action VARCHAR(100) NOT NULL,
+  entity VARCHAR(100) NOT NULL,
+  entity_id INT UNSIGNED NULL,
+  details TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_audit_created (created_at),
+  CONSTRAINT fk_audit_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE settings (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  setting_key VARCHAR(100) NOT NULL UNIQUE,
+  setting_value TEXT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS=1;
+
+-- Minimal operational defaults only; no fake shop products or transactions.
+INSERT INTO warehouses (name, code, address) VALUES ('Main Store', 'MAIN', '');
+INSERT INTO customers (name, phone, address, credit_limit) VALUES ('Walk-in Customer', '', '', 0);
+INSERT INTO categories (name) VALUES ('Filters'),('Brake System'),('Engine'),('Electrical'),('Suspension'),('Body');
+INSERT INTO brands (name) VALUES ('Toyota'),('Isuzu'),('Nissan'),('Hyundai'),('NGK'),('Generic');
+INSERT INTO settings (setting_key, setting_value) VALUES
+('shop_name','Spare Parts Shop'),
+('shop_phone',''),
+('shop_address',''),
+('currency','ETB'),
+('tax_rate','0'),
+('shop_logo',''),
+('invoice_footer','Thank you for your business!'),
+('timezone','Africa/Addis_Ababa'),
+('date_format','Y-m-d'),
+('low_stock_alert','1'),
+('dashboard_message','Monitor your spare-parts business, stock health and sales performance at a glance.'),
+('support_email','');

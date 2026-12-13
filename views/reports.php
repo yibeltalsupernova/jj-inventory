@@ -3,7 +3,7 @@ $pdo=db();$from=$_GET['from']??date('Y-m-01');$to=$_GET['to']??date('Y-m-d');
 $q=$pdo->prepare("SELECT COALESCE(SUM(total),0) FROM sales WHERE DATE(created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$sales=(float)$q->fetchColumn();
 $q=$pdo->prepare("SELECT COALESCE(SUM(total),0) FROM purchases WHERE DATE(created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$purchases=(float)$q->fetchColumn();
 $q=$pdo->prepare("SELECT COALESCE(SUM((unit_price-cost_price)*quantity),0) FROM sale_items si JOIN sales s ON s.id=si.sale_id WHERE DATE(s.created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$profit=(float)$q->fetchColumn();
-$low=$pdo->query("SELECT p.sku,p.name,COALESCE(s.quantity,0) qty,p.reorder_level FROM products p LEFT JOIN stock s ON s.product_id=p.id WHERE p.active=1 AND COALESCE(s.quantity,0)<=p.reorder_level ORDER BY qty,p.name")->fetchAll();
+$low=$pdo->query("SELECT p.sku,p.name,COALESCE(s.quantity,0) qty,p.reorder_level FROM products p LEFT JOIN (SELECT product_id,SUM(quantity) quantity FROM stock GROUP BY product_id) s ON s.product_id=p.id WHERE p.active=1 AND COALESCE(s.quantity,0)<=p.reorder_level ORDER BY qty,p.name")->fetchAll();
 $top=$pdo->query("SELECT p.sku,p.name,SUM(si.quantity) qty,SUM((si.unit_price-si.cost_price)*si.quantity) profit FROM sale_items si JOIN products p ON p.id=si.product_id GROUP BY p.id ORDER BY qty DESC LIMIT 10")->fetchAll();
 $stock=(float)$pdo->query("SELECT COALESCE(SUM(quantity),0) FROM stock")->fetchColumn();$products=(int)$pdo->query("SELECT COUNT(*) FROM products WHERE active=1")->fetchColumn();$pending=(int)$pdo->query("SELECT COUNT(*) FROM stock_counts WHERE status='Draft'")->fetchColumn();
 require __DIR__.'/../partials/header.php';?>

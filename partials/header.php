@@ -25,6 +25,7 @@
     <a class="nav-link <?= $current_page==='vehicles'?'active':''?>" href="app.php?page=vehicles"><span>🚗</span><span>Vehicle Compatibility</span><em>የመኪና ተስማሚነት</em></a>
     <a class="nav-link <?= $current_page==='warehouses'?'active':''?>" href="app.php?page=warehouses"><span>🏬</span><span>Storage Rooms</span><em>የማከማቻ ክፍሎች</em></a>
     <a class="nav-link <?= $current_page==='expenses'?'active':''?>" href="app.php?page=expenses"><span>💸</span><span>Expenses</span><em>ወጪ</em></a>
+    <a class="nav-link <?= $current_page==='business_analytics'?'active':''?>" href="app.php?page=business_analytics"><span>📈</span><span>Business Analytics</span><em>የንግድ ትንተና</em></a>
   </nav>
 
   <button class="nav-accordion" type="button" data-accordion="analysisTools" aria-expanded="true"><span>📈</span><span>Analysis</span><b>⌄</b></button>

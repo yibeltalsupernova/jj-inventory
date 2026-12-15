@@ -188,3 +188,11 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .sidebar .accordion-panel .nav-link{padding:9px 10px 9px 12px!important;min-height:38px;font-size:13px!important}
 .sidebar .accordion-panel .nav-link.active{border-left:3px solid #e89424!important}
 .sidebar .logout-link{margin-top:16px!important;border-top:1px solid #ffffff20!important;padding-top:14px!important}
+
+
+/* Ensure collapsed navigation groups are actually hidden.
+   .nav-group uses display:flex, which otherwise overrides the browser's hidden attribute. */
+.sidebar .accordion-panel[hidden]{display:none!important}
+.sidebar .accordion-panel:not([hidden]){display:flex}
+.sidebar .nav-accordion{cursor:pointer;user-select:none}
+.sidebar .nav-accordion:focus-visible{outline:2px solid #e89424;outline-offset:2px}

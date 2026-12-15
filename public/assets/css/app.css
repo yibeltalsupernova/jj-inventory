@@ -171,3 +171,25 @@ td{color:#334155}
 }
 .dashboard-grid .panel,.dashboard-grid.lower .panel{box-shadow:none}
 @media(max-width:600px){.hero{padding:18px!important}.hero h1{font-size:23px!important}}
+
+
+/* Preserve dashboard navigation and Inventory workflow refinements */
+.dashboard-section-link{color:inherit;text-decoration:none}
+.dashboard-section-link:hover{color:var(--erp-primary);text-decoration:underline;text-underline-offset:3px}
+.dashboard-section-link:focus-visible{outline:2px solid #7da6d2;outline-offset:3px;border-radius:2px}
+.inventory-movement-panel{margin-bottom:16px}
+.inventory-movement-form{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:16px}
+.inventory-movement-form .field-help{display:flex;flex-direction:column;min-width:0;gap:5px}
+.inventory-movement-form .field-label{font-size:12px;font-weight:700;color:#46566b}
+.inventory-movement-form input,.inventory-movement-form select{width:100%;min-width:0}
+.inventory-form-action{display:flex;align-items:end;min-height:38px}
+.inventory-form-action .btn{white-space:nowrap}
+.inventory-stock-table{width:100%;overflow-x:auto}
+.inventory-stock-table table{min-width:720px;margin-top:8px}
+.inventory-stock-table th{white-space:nowrap}
+.inventory-stock-table td{vertical-align:middle}
+.inventory-stock-table td form{margin:0}
+.inventory-stock-table td .btn{min-height:32px;padding:5px 10px}
+.inventory-stock-table tbody tr:hover{background:#f7f9fc}
+@media(max-width:1050px){.inventory-movement-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inventory-movement-form{grid-template-columns:1fr}.inventory-form-action{padding-top:4px}}

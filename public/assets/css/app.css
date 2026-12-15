@@ -193,3 +193,12 @@ td{color:#334155}
 .inventory-stock-table tbody tr:hover{background:#f7f9fc}
 @media(max-width:1050px){.inventory-movement-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.inventory-movement-form{grid-template-columns:1fr}.inventory-form-action{padding-top:4px}}
+
+
+/* Keep dashboard navigation links clean: no underline */
+.dashboard-section-link,
+.dashboard-section-link:hover,
+.dashboard-section-link:focus,
+.dashboard-section-link:focus-visible{
+  text-decoration:none!important;
+}

@@ -196,3 +196,12 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .sidebar .accordion-panel:not([hidden]){display:flex}
 .sidebar .nav-accordion{cursor:pointer;user-select:none}
 .sidebar .nav-accordion:focus-visible{outline:2px solid #e89424;outline-offset:2px}
+
+/* Reliable collapsible sidebar groups: state is driven by the accordion button. */
+.sidebar .accordion-panel[hidden],.sidebar .accordion-panel.is-collapsed{display:none!important}
+.sidebar .accordion-panel:not([hidden]):not(.is-collapsed){display:flex!important;flex-direction:column}
+.sidebar .nav-accordion[aria-expanded="false"] b{transform:rotate(-90deg)}
+.sidebar .nav-accordion b{display:inline-block;transition:transform .15s ease}
+
+/* Business analytics page */
+.analytics-bars{display:flex;flex-direction:column;gap:13px;padding:8px 0}.analytics-bar-row{display:grid;grid-template-columns:100px minmax(80px,1fr) minmax(100px,auto);align-items:center;gap:12px;font-size:13px}.analytics-bar-row>span{color:#4c5961;font-weight:700}.analytics-bar-row>b{text-align:right;color:#123b55;font-size:12px}.analytics-track{height:10px;background:#edf1f2;border-radius:8px;overflow:hidden}.analytics-track i{display:block;height:100%;background:#e89424;border-radius:8px}.analytics-note{font-size:12px;margin-top:16px;padding-top:12px;border-top:1px solid #e5e9eb}.report-grid+.report-grid{margin-top:16px}@media(max-width:600px){.analytics-bar-row{grid-template-columns:72px minmax(45px,1fr);gap:7px}.analytics-bar-row>b{grid-column:2;text-align:left}}

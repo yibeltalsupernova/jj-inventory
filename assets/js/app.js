@@ -79,10 +79,11 @@
 
   document.querySelectorAll('.nav-accordion').forEach(function(btn){
     var panel=document.getElementById(btn.dataset.accordion);
-    var key='nova_accordion_'+btn.dataset.accordion;
+    var key='nova_accordion_v2_'+btn.dataset.accordion;
     var hasActive=!!(panel && panel.querySelector('.nav-link.active'));
     var saved=localStorage.getItem(key);
-    var open=hasActive || saved===null || saved==='on';
+    /* Keep the sidebar compact on Dashboard; only the active page group opens by default. */
+    var open=hasActive || saved==='on';
     function render(){btn.classList.toggle('collapsed',!open);btn.setAttribute('aria-expanded',open?'true':'false');btn.querySelector('b').textContent=open?'⌄':'›';if(panel){panel.classList.toggle('is-collapsed',!open);panel.hidden=!open;}}
     btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render()});
     btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}});

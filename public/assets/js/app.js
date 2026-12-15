@@ -80,9 +80,10 @@
   document.querySelectorAll('.nav-accordion').forEach(function(btn){
     var panel=document.getElementById(btn.dataset.accordion);
     var key='nova_accordion_'+btn.dataset.accordion;
-    var open=localStorage.getItem(key)!=='off';
-    function render(){btn.classList.toggle('collapsed',!open); if(panel)panel.hidden=!open;}
-    btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render()}); render();
+    var hasActive=!!(panel && panel.querySelector('.nav-link.active'));
+    var open=hasActive || localStorage.getItem(key)!=='off';
+    function render(){btn.classList.toggle('collapsed',!open);btn.setAttribute('aria-expanded',open?'true':'false');if(panel)panel.hidden=!open;}
+    btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render()});render();
   });
   document.querySelectorAll('.data-tools').forEach(function(box,i){
     if(box.dataset.accordionReady)return;

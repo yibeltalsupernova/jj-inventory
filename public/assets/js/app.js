@@ -256,6 +256,32 @@
     "ETB":"ብር",
     "Access":"የመዳረሻ ፈቃድ"
   });
+  // Contextual labels for the expanded business reports.
+  Object.assign(amharic,{
+    'From date':'ከቀን','To date':'እስከ ቀን','Report type':'የሪፖርት ዓይነት',
+    'Apply filters':'ማጣሪያዎችን ተግብር','This month':'ይህ ወር','Export CSV':'ወደ CSV ፋይል አውጣ',
+    'Print / Save PDF':'አትም / PDF አስቀምጥ','Report period':'የሪፖርት ጊዜ',
+    'Business overview':'የንግድ አጠቃላይ ሪፖርት','Sales report':'የሽያጭ ሪፖርት',
+    'Purchase report':'የግዢ ሪፖርት','Product performance':'የምርቶች አፈጻጸም',
+    'Expense report':'የወጪ ሪፖርት','Current inventory':'የአሁኑ የዕቃ ክምችት',
+    'Estimated Gross Profit':'ግምታዊ ጠቅላላ ትርፍ','Operating Expenses':'የሥራ ማስኬጃ ወጪዎች',
+    'Estimated Net Result':'ግምታዊ የተጣራ ውጤት','Average Sale':'አማካይ የሽያጭ መጠን',
+    'Current Stock Value':'የአሁኑ የክምችት ዋጋ','Low Stock Products':'ዝቅተኛ ክምችት ያላቸው ምርቶች',
+    'Top-Selling Products':'በብዛት የተሸጡ ምርቶች','Units sold':'የተሸጡ ብዛት',
+    'Sales value':'የሽያጭ ዋጋ','Gross profit':'ጠቅላላ ትርፍ',
+    'Stock Reorder Watchlist':'ዳግም ማዘዝ የሚያስፈልጋቸው እቃዎች',
+    'Available':'ያለ ክምችት','Reorder at':'ዳግም የማዘዣ ደረጃ',
+    'Sales Transactions':'የሽያጭ ግብይቶች','Invoice':'ደረሰኝ','Customer':'ደንበኛ',
+    'Payment method':'የክፍያ ዘዴ','Payment status':'የክፍያ ሁኔታ',
+    'Purchase Records':'የግዢ መዝገቦች','Purchase no.':'የግዢ ቁጥር',
+    'Expenses by Category':'ወጪዎች በምድብ','Category':'ምድብ','Entries':'መዝገቦች',
+    'Total expense':'ጠቅላላ ወጪ','Current Inventory Valuation':'የአሁኑ የክምችት ዋጋ ግምት',
+    'Unit cost':'የአንድ እቃ የግዢ ዋጋ','Stock value':'የክምችት ዋጋ',
+    'How to read these figures':'እነዚህን ቁጥሮች እንዴት መረዳት ይቻላል',
+    'No sales recorded in this period.':'በተመረጠው ጊዜ ምንም ሽያጭ አልተመዘገበም።',
+    'No purchases recorded in this period.':'በተመረጠው ጊዜ ምንም ግዢ አልተመዘገበም።',
+    'No expenses recorded in this period.':'በተመረጠው ጊዜ ምንም ወጪ አልተመዘገበም።'
+  });
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){
     if(!value)return value;

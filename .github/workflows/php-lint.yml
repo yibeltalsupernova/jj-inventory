@@ -15,6 +15,10 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+      - name: Validate and install Composer dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist --no-progress --no-scripts
       - name: Lint all PHP files
         run: |
           set -e

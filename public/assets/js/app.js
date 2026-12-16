@@ -70,12 +70,16 @@
       var key=keyFor(el), text=help[key] || ('Enter the '+((el.getAttribute('placeholder')||el.getAttribute('name')||'value').replace(/[_-]/g,' '))+'.');
       var wrap=document.createElement('div'); wrap.className='field-help';
       el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
-      var label=document.createElement('label'); label.className='field-label';
-      var raw=el.getAttribute('placeholder') || el.getAttribute('name') || 'Field';
-      raw=raw.replace(/^items\[.*\]$/,'Physical quantity').replace(/[_-]/g,' ');
-      label.textContent=raw.charAt(0).toUpperCase()+raw.slice(1);
-      label.htmlFor=el.id || ('field_'+Math.random().toString(36).slice(2)); el.id=label.htmlFor;
-      wrap.insertBefore(label,el);
+      /* Reuse a label already supplied by the page; only generate one for unlabeled fields. */
+      var existingLabel=el.closest('label') || (el.id?form.querySelector('label[for="'+el.id+'"]'):null);
+      if(!existingLabel){
+        var label=document.createElement('label'); label.className='field-label';
+        var raw=el.getAttribute('placeholder') || el.getAttribute('name') || 'Field';
+        raw=raw.replace(/^items\[.*\]$/,'Physical quantity').replace(/[_-]/g,' ');
+        label.textContent=raw.charAt(0).toUpperCase()+raw.slice(1);
+        label.htmlFor=el.id || ('field_'+Math.random().toString(36).slice(2)); el.id=label.htmlFor;
+        wrap.insertBefore(label,el);
+      }
       var small=document.createElement('small'); small.className='field-description'; small.textContent=text;
       wrap.appendChild(small);
       el.title=text;
@@ -304,10 +308,10 @@
   }
   function translatePage(){
     var toAm=lang==='am';
-    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(p.tagName)||p.closest('[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(p.tagName)||p.closest('[contenteditable="true"],[data-no-translate]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(n){var next=translateValue(n.nodeValue,toAm);if(next!==n.nodeValue)n.nodeValue=next;});
-    document.querySelectorAll('input[placeholder],textarea[placeholder],[title],button[value],input[type=button][value],input[type=submit][value]').forEach(function(el){['placeholder','title','value'].forEach(function(a){var v=el.getAttribute(a);if(v){var next=translateValue(v,toAm);if(next!==v)el.setAttribute(a,next);}});});
+    document.querySelectorAll('input[placeholder],textarea[placeholder],[title],button[value],input[type=button][value],input[type=submit][value]').forEach(function(el){if(el.closest('[data-no-translate]'))return;['placeholder','title','value'].forEach(function(a){var v=el.getAttribute(a);if(v){var next=translateValue(v,toAm);if(next!==v)el.setAttribute(a,next);}});});
     var title=document.querySelector('.shophead small');if(title&&toAm&&title.textContent.trim().toLowerCase()==='admin')title.textContent='አስተዳዳሪ';else if(title&&!toAm&&title.textContent.trim()==='አስተዳዳሪ')title.textContent='admin';
   }
   var translateObserver=new MutationObserver(function(){if(!window.__jjTranslating){window.__jjTranslating=true;translatePage();window.__jjTranslating=false;}});

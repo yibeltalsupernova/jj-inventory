@@ -1,7 +1,7 @@
 <?php require_once __DIR__.'/../config/config.php';auth();$current_page=$_GET['page']??'dashboard';?>
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?=e($title??brand_name())?></title><link rel="stylesheet" href="assets/css/app.css?v=jilalu-controls-fix-v1"></head>
+<title><?=e($title??brand_name())?></title><link rel="stylesheet" href="assets/css/app.css?v=jilalu-controls-fix-v2"></head>
 <body><div class="layout"><div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <aside class="sidebar" id="side">
   <div class="brand"><?php if(brand_logo()):?><img src="<?=e(brand_logo())?>"><?php else:?>⚙<?php endif;?><span><?=e(brand_name())?></span><button class="sidebar-close" onclick="closeSidebar()">×</button></div>

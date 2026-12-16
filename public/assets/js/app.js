@@ -282,6 +282,7 @@
     'No purchases recorded in this period.':'በተመረጠው ጊዜ ምንም ግዢ አልተመዘገበም።',
     'No expenses recorded in this period.':'በተመረጠው ጊዜ ምንም ወጪ አልተመዘገበም።'
   });
+  Object.assign(amharic,{'Open ክምችት':'የዕቃ ክምችት ክፈት'});
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){
     if(!value)return value;

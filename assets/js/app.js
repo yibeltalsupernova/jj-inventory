@@ -164,9 +164,16 @@
     var dict=toAm?amharic:english, result=value;
     Object.keys(dict).sort(function(a,b){return b.length-a.length;}).forEach(function(key){
       if(!key)return;
-      var escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\var escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\function translateValue(value,toAm){var trimmed=value.trim();var dict=toAm?amharic:english;if(!dict[trimmed])return value;return value.replace(trimmed,dict[trimmed]);}');');
-      var re=new RegExp('(^|[^A-Za-z0-9])('+escaped+')(?=$|[^A-Za-z0-9])','g');
-      result=result.replace(re,function(match,before){return before+dict[key];});
+      var pos=0;
+      while((pos=result.indexOf(key,pos))!==-1){
+        var before=pos>0?result.charAt(pos-1):'';
+        var after=result.charAt(pos+key.length);
+        var word=/[A-Za-z0-9]/;
+        if((!before||!word.test(before))&&(!after||!word.test(after))){
+          result=result.slice(0,pos)+dict[key]+result.slice(pos+key.length);
+          pos+=dict[key].length;
+        }else{pos+=key.length;}
+      }
     });
     return result;
   }

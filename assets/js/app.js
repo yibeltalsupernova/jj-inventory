@@ -176,7 +176,7 @@
     'Reports':'ሪፖርቶች',
     'Revenue':'ገቢ',
     'Profit':'ትርፍ',
-    'Low Stock':'ዝቅተኛ ክምችት',
+    'Low':'ዝቅትኛ','Low Stock':'ዝቅተኛ ክምችት',
     'Low Stock Items':'ዝቅተኛ ክምችት ያላቸው እቃዎች',
     'Inventory Value':'የዕቃ ክምችት ዋጋ',
     'Inventory Cost Value':'የዕቃ ክምችት ዋጋ',

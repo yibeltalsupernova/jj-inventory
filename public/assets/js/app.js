@@ -225,6 +225,28 @@
     "reports":"ሪፖርቶች",
     "stock":"ክምችት"
   });
+  // Full-phrase translations for dashboard actions, status and empty states.
+  Object.assign(amharic,{
+    "No sales recorded yet.":"እስካሁን ምንም ሽያጭ አልተመዘገበም።",
+    "No sales recorded yet":"እስካሁን ምንም ሽያጭ አልተመዘገበም",
+    "No sales yet":"እስካሁን ሽያጭ የለም",
+    "Quick Actions":"ፈጣን ተግባራት",
+    "Common daily tasks":"በየቀኑ የሚከናወኑ ተግባራት",
+    "Receive Stock":"እቃ መቀበል",
+    "Stock Movement":"የእቃ እንቅስቃሴ",
+    "Create invoice":"ደረሰኝ መፍጠር",
+    "Record purchase":"ግዢ መመዝገብ",
+    "Add Part":"መለዋወጫ እቃ መጨመር",
+    "Adjust quantities":"ብዛት ማስተካከል",
+    "System Status":"የስርዓቱ ሁኔታ",
+    "Your workspace":"የስራ ቦታዎ",
+    "Monitor spare-parts inventory and sales performance.":"የመለዋወጫ እቃዎችን ክምችትና የሽያጭ አፈጻጸም ይከታተሉ።",
+    "Monitor spare-parts inventory and sales performance":"የመለዋወጫ እቃዎችን ክምችትና የሽያጭ አፈጻጸም ይከታተሉ",
+    "Deployment":"የስርዓት ማስተናገድ",
+    "Database":"የመረጃ ቋት",
+    "Currency":"ገንዘብ አይነት",
+    "Access":"የመዳረሻ ፈቃድ"
+  });
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){
     if(!value)return value;

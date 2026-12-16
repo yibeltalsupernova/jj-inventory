@@ -236,3 +236,24 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
   box-shadow:0 0 0 2px #ffd18a55!important;
 }
 @media(prefers-reduced-motion:reduce){.dashboard-cards>a.metric{transition:none!important}}
+
+
+/* Interactive Sales Overview */
+.sales-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sales-periods,.sales-modes{display:flex;gap:5px;flex-wrap:wrap}
+.sales-period,.sales-mode{border:1px solid #dce3e6;background:#fff;color:#52616a;border-radius:6px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.sales-period.active,.sales-mode.active{background:#174b6b;border-color:#174b6b;color:#fff}
+.sales-chart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.sales-chart-stats>div{padding:10px;border:1px solid #e5e9eb;border-radius:8px;background:#fafbfa;min-width:0}
+.sales-chart-stats small,.sales-chart-stats b{display:block}
+.sales-chart-stats small{font-size:10px;color:#69757b;margin-bottom:4px}
+.sales-chart-stats b{font-size:13px;color:#123b55;overflow-wrap:anywhere}
+.sales-chart{min-height:180px;display:flex;align-items:flex-end;gap:clamp(4px,1.5vw,12px);padding:18px 8px 5px;border-bottom:1px solid #e4e8e9;overflow-x:auto}
+.sales-bar-col{flex:1 0 28px;min-width:28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:165px;position:relative}
+.sales-bar{width:min(100%,34px);min-height:4px;border-radius:5px 5px 0 0;background:#174b6b;transition:height .25s ease,background .15s}
+.sales-bar-col:hover .sales-bar{background:#e89424}
+.sales-bar-tooltip{font-size:9px;line-height:1.2;color:#4e5b62;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sales-bar-col small{font-size:9px;color:#68747a;white-space:nowrap}
+.sales-chart-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sales-chart-foot>span{font-size:11px;color:#68747a}
+@media(max-width:600px){.sales-chart-stats{gap:5px}.sales-chart-stats>div{padding:8px 6px}.sales-chart-stats b{font-size:11px}.sales-chart{min-height:165px}.sales-bar-col{height:150px}}

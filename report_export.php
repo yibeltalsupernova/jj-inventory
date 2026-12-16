@@ -40,7 +40,6 @@ switch ($type) {
         $rows = $run("SELECT p.sku,p.name,p.category,p.brand,COALESCE(x.qty,0) available_quantity,p.reorder_level,p.purchase_price,p.selling_price,COALESCE(x.qty,0)*p.purchase_price stock_cost_value FROM products p LEFT JOIN (SELECT product_id,SUM(quantity) qty FROM stock GROUP BY product_id) x ON x.product_id=p.id WHERE p.active=1 ORDER BY p.name");
         break;
     case 'overview':
-        $sales = (float)$pdo->prepare("SELECT COALESCE(SUM(total),0) FROM sales WHERE DATE(created_at) BETWEEN ? AND ?")->execute([$from,$to]);
         $q=$pdo->prepare("SELECT COALESCE(SUM(total),0) FROM sales WHERE DATE(created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$sales=(float)$q->fetchColumn();
         $q=$pdo->prepare("SELECT COALESCE(SUM((si.unit_price-si.cost_price)*si.quantity),0) FROM sale_items si JOIN sales s ON s.id=si.sale_id WHERE DATE(s.created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$profit=(float)$q->fetchColumn();
         $q=$pdo->prepare("SELECT COALESCE(SUM(total),0) FROM purchases WHERE DATE(created_at) BETWEEN ? AND ?");$q->execute([$from,$to]);$purchases=(float)$q->fetchColumn();

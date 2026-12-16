@@ -382,3 +382,9 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
   .table-wrap{overflow:visible!important}
   table{font-size:10px!important}
 }
+
+/* Keep the report explanation aligned with the selected interface language. */
+.report-explanation-am{display:none}
+.amharic-mode .report-explanation-en{display:none}
+.amharic-mode .report-explanation-am{display:inline}
+.report-explanation{line-height:1.9}

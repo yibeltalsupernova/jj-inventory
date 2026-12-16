@@ -31,16 +31,26 @@ function excel_rows($file){
         fclose($fh);
         return $rows;
     }
-    if(!class_exists(\PhpOffice\PhpSpreadsheet\IOFactory::class)){
-        throw new RuntimeException('Excel import is not installed on this deployment. Please try CSV or contact the system administrator.');
+    if($ext==='xlsx'){
+        if(!class_exists(\Shuchkin\SimpleXLSX::class)){
+            throw new RuntimeException('XLSX import support is not installed. Please try CSV or contact the system administrator.');
+        }
+        $workbook=\Shuchkin\SimpleXLSX::parse($tmp);
+        if(!$workbook) throw new RuntimeException('Could not read the XLSX workbook: '.\Shuchkin\SimpleXLSX::parseError());
+        $rows=$workbook->rows();
+        if(count($rows)>50001) throw new RuntimeException('The file exceeds the 50,000-row import limit.');
+        return $rows;
     }
-    $reader=\PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile($tmp);
-    $reader->setReadDataOnly(true);
-    $spreadsheet=$reader->load($tmp);
-    $sheet=$spreadsheet->getActiveSheet();
-    if($sheet->getHighestRow()>50001) throw new RuntimeException('The file exceeds the 50,000-row import limit.');
-    $rows=$sheet->toArray(null,true,true,false);
-    $spreadsheet->disconnectWorksheets();
+    if($ext==='xls'){
+        if(!class_exists(\Shuchkin\SimpleXLS::class)){
+            throw new RuntimeException('XLS import support is not installed. Please try CSV or contact the system administrator.');
+        }
+        $workbook=\Shuchkin\SimpleXLS::parseFile($tmp);
+        if(!$workbook) throw new RuntimeException('Could not read the XLS workbook: '.\Shuchkin\SimpleXLS::parseError());
+        $rows=$workbook->rows();
+        if(count($rows)>50001) throw new RuntimeException('The file exceeds the 50,000-row import limit.');
+        return $rows;
+    }
     return $rows;
 }
 function csv_download($entity,$fields,$rows){$filename=$entity.'_export_'.date('Y-m-d_H-i-s').'.csv';header('Content-Type:text/csv; charset=utf-8');header('Content-Disposition:attachment; filename="'.$filename.'"');$fh=fopen('php://output','w');fwrite($fh,"\xEF\xBB\xBF");fputcsv($fh,$fields);foreach($rows as $r){$line=[];foreach($fields as $f)$line[]=$r[$f]??'';fputcsv($fh,$line);}exit;}

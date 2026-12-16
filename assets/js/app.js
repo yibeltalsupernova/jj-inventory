@@ -2,7 +2,7 @@
   window.toggleSidebar=function(){document.getElementById('side').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('show')};
   window.closeSidebar=function(){document.getElementById('side').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('show')};
   var lang=localStorage.getItem('nova_lang')||'en', helpOn=localStorage.getItem('nova_help')!=='off';
-  function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt){lt.setAttribute('aria-pressed',lang==='am'?'true':'false');var lv=lt.querySelector('.toggle-value');if(lv)lv.textContent=lang==='am'?'አማ':'EN';lt.classList.toggle('is-on',lang==='am');}var ht=document.getElementById('helpToggle');if(ht){ht.setAttribute('aria-pressed',helpOn?'true':'false');var hv=ht.querySelector('.toggle-value');if(hv)hv.textContent=helpOn?'ON':'OFF';ht.classList.toggle('is-on',helpOn);}}
+  function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt){lt.setAttribute('aria-pressed',lang==='am'?'true':'false');var lv=lt.querySelector('.toggle-value');if(lv)lv.textContent=lang==='am'?'አማ':'EN';lt.classList.toggle('is-on',lang==='am');}translatePage();var ht=document.getElementById('helpToggle');if(ht){ht.setAttribute('aria-pressed',helpOn?'true':'false');var hv=ht.querySelector('.toggle-value');if(hv)hv.textContent=helpOn?'ON':'OFF';ht.classList.toggle('is-on',helpOn);}}
   document.addEventListener('click',function(e){if(e.target.closest('#languageToggle')){lang=lang==='en'?'am':'en';localStorage.setItem('nova_lang',lang);applyPrefs()}if(e.target.closest('#helpToggle')){helpOn=!helpOn;localStorage.setItem('nova_help',helpOn?'on':'off');applyPrefs()}if(e.target.closest('.sidebar .nav-link')&&window.innerWidth<=850)closeSidebar()});
 
   document.querySelectorAll('.alert').forEach(function(x){setTimeout(function(){x.remove()},5000)});
@@ -105,5 +105,35 @@
     render();
   });
 
-  applyPrefs();
+
+  /* English -> Amharic UI dictionary. Applied to existing and dynamically added page content. */
+  var amharic={
+    'Dashboard':'ዳሽቦርድ','Daily Operations':'ዕለታዊ ኦፕሬሽኖች','Business Management':'የንግድ አስተዳደር','Analysis':'ትንተና','Administration':'አስተዳደር',
+    'Products':'ምርቶች','Inventory':'የእቃ ክምችት','POS Sales':'የሽያጭ አገልግሎት','Purchases':'ግዢዎች','Stock Count':'የእቃ ቆጠራ',
+    'Customers':'ደንበኞች','Suppliers':'አቅራቢዎች','Vehicle Compatibility':'የመኪና ተስማሚነት','Storage Rooms':'የማከማቻ ክፍሎች','Expenses':'ወጪዎች','Business Analytics':'የንግድ ትንተና','Reports':'ሪፖርቶች',
+    'User Management':'የተጠቃሚ አስተዳደር','Audit Logs':'የኦዲት መዝገቦች','Backup & Restore':'ምትኬ እና መመለስ','Settings':'ቅንብሮች','Logout':'ውጣ',
+    'Data Management':'የመረጃ አስተዳደር','Catalogue Management':'የምርቶች አስተዳደር','Add Spare Part':'አዲስ መለዋወጫ እቃ ያስገቡ',
+    'Manage spare-part details, pricing and stock information.':'የመለዋወጫ እቃዎችን ዝርዝር፣ ዋጋ እና የክምችት መረጃ ያስተዳድሩ።',
+    'Enter the part details below to add it to your catalogue.':'እቃውን ወደ ዝርዝርዎ ለመጨመር ከታች ያሉትን መረጃዎች ያስገቡ።',
+    'SKU / Part No.':'የእቃ መለያ ቁጥር','Category':'ምድብ','Purchase price':'የግዢ ዋጋ','Selling price':'የሽያጭ ዋጋ','Wholesale price':'የጅምላ ዋጋ','Reorder level':'የድጋሚ ማዘዣ ደረጃ','Description':'መግለጫ',
+    'Product name':'የእቃ ስም','Barcode':'ባርኮድ','Brand':'ብራንድ','Unit':'መለኪያ','Quantity':'ብዛት','Available quantity':'ያለው ብዛት','Save Product':'እቃውን መዝግብ','Update Product':'እቃውን አሻሽል','Add Product':'እቃ ጨምር','Search':'ፈልግ','Search products':'እቃዎችን ፈልግ',
+    'From date':'ከቀን','To date':'እስከ ቀን','Update Analysis':'ትንተናውን አድስ','This Month':'ይህ ወር','Print':'አትም','Sales Revenue':'የሽያጭ ገቢ','Gross Profit':'ጠቅላላ ትርፍ','Operating Expenses':'የሥራ ወጪዎች','Estimated Net Profit':'ግምታዊ የተጣራ ትርፍ',
+    'Purchases':'ግዢዎች','Average Sale':'አማካይ ሽያጭ','Inventory Cost Value':'የክምችት የግዢ ዋጋ','Low Stock Items':'ዝቅተኛ ክምችት ያላቸው እቃዎች','Sales Trend':'የሽያጭ አዝማሚያ','Top Customers':'ከፍተኛ ደንበኞች','Top Suppliers':'ከፍተኛ አቅራቢዎች','Reorder Watchlist':'ድጋሚ ማዘዝ የሚያስፈልጋቸው እቃዎች',
+    'Name':'ስም','Phone':'ስልክ','Address':'አድራሻ','Email':'ኢሜይል','Date':'ቀን','Status':'ሁኔታ','Actions':'ተግባሮች','Amount':'መጠን','Total':'ድምር','Notes':'ማስታወሻ','Save':'አስቀምጥ','Cancel':'ሰርዝ','Edit':'አስተካክል','Delete':'አጥፋ','View':'ተመልከት','Add New':'አዲስ ጨምር',
+    'Language':'ቋንቋ','Help':'እገዛ','ON':'በርቷል','OFF':'ጠፍቷል'
+  };
+  var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
+  function translateValue(value,toAm){var trimmed=value.trim();var dict=toAm?amharic:english;if(!dict[trimmed])return value;return value.replace(trimmed,dict[trimmed]);}
+  function translatePage(){
+    var toAm=lang==='am';
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest('[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){var next=translateValue(n.nodeValue,toAm);if(next!==n.nodeValue)n.nodeValue=next;});
+    document.querySelectorAll('input[placeholder],textarea[placeholder],[title]').forEach(function(el){['placeholder','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var next=translateValue(v,toAm);if(next!==v)el.setAttribute(a,next);}});});
+    var title=document.querySelector('.shophead small');if(title&&toAm&&title.textContent.trim().toLowerCase()==='admin')title.textContent='አስተዳዳሪ';else if(title&&!toAm&&title.textContent.trim()==='አስተዳዳሪ')title.textContent='admin';
+  }
+  var translateObserver=new MutationObserver(function(){if(!window.__jjTranslating){window.__jjTranslating=true;translatePage();window.__jjTranslating=false;}});
+  function watchTranslations(){translateObserver.observe(document.body,{childList:true,subtree:true,characterData:true});}
+
+  applyPrefs();watchTranslations();
 })();

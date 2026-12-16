@@ -388,3 +388,11 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .amharic-mode .report-explanation-en{display:none}
 .amharic-mode .report-explanation-am{display:inline}
 .report-explanation{line-height:1.9}
+
+
+/* Reports switch cleanly between English and Amharic. */
+.report-am{display:none}
+.amharic-mode .report-en{display:none!important}
+.amharic-mode .report-am{display:inline}
+.report-hero h1 .report-am{display:none}
+.amharic-mode .report-hero h1 .report-am{display:inline}

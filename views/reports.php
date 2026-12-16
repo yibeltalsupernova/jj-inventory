@@ -35,7 +35,7 @@ $periodLabel = date('d M Y', strtotime($from)).' – '.date('d M Y', strtotime($
 $title = 'Reports & Insights';
 require __DIR__.'/../partials/header.php';
 ?>
-<div class="report-hero"><div><span class="eyebrow">JILALU BUSINESS REPORTING</span><h1>Reports & Insights <small>/ ሪፖርቶች</small></h1><p>Review sales, purchases, expenses and stock performance using recorded transactions.</p></div><div class="report-hero-icon">📊</div></div>
+<div class="report-hero"><div><span class="eyebrow report-eyebrow"><span class="report-en">JILALU BUSINESS REPORTING</span><span class="report-am">የጂላሉ የንግድ ሪፖርት</span></span><h1><span class="report-en">Reports &amp; Insights</span><span class="report-am">ሪፖርቶች</span></h1><p><span class="report-en">Review sales, purchases, expenses and stock performance using recorded transactions.</span><span class="report-am">የተመዘገቡ ሽያጮችን፣ ግዢዎችን፣ ወጪዎችን እና የእቃ ክምችት አፈጻጸምን ይመልከቱ።</span></p></div><div class="report-hero-icon">📊</div></div>
 
 <div class="panel report-filter">
   <form class="formgrid" method="get">
@@ -125,5 +125,5 @@ require __DIR__.'/../partials/header.php';
 </div>
 <?php endif;?>
 
-<div class="insight-card report-section"><span class="insight-icon">ℹ️</span><div><h3>How to read these figures</h3><p class="report-explanation"><span class="report-explanation-en">Gross profit is estimated from recorded item selling prices and purchase costs. Estimated net result subtracts recorded expenses only; it is not a formal accounting profit and may exclude taxes, returned goods, unpaid balances and other unrecorded expenses. Stock value is calculated by multiplying current stock quantity by purchase cost.</span><span class="report-explanation-am"><strong>ጠቅላላ ትርፍ</strong> የሚገመተው በተመዘገቡት የእቃ መሸጫ ዋጋዎች እና የግዢ (የወጪ) ዋጋዎች ላይ ተመስርቶ ነው። የሚገመተው የተጣራ ውጤት የተመዘገቡ ወጪዎችን ብቻ ይቀንሳል፤ ይህ መደበኛ የሂሳብ ትርፍ (accounting profit) ስላልሆነ ታክስን፣ የተመለሱ እቃዎችን፣ ያልተከፈሉ ቀሪ ሂሳቦችን እና ሌሎች ያልተመዘገቡ ወጪዎችን ላያካትት ይችላል። <strong>የክምችት ዋጋ</strong> የሚሰላው አሁን ያለውን የእቃ ብዛት በግዢ ዋጋ በማባዛት ነው።</span></p></div></div>
+<div class="insight-card report-section"><span class="insight-icon">ℹ️</span><div><h3>How to read these figures</h3><p class="report-explanation"><span class="report-explanation-en">Gross profit is estimated from recorded item selling prices and purchase costs. Estimated net result subtracts recorded expenses only; it is not a formal accounting profit and may exclude taxes, returned goods, unpaid balances and other unrecorded expenses. Stock value is calculated by multiplying current stock quantity by purchase cost.</span><span class="report-explanation-am"><strong>ጠቅላላ ትርፍ</strong> የሚገመተው በተመዘገቡት የእቃ መሸጫ ዋጋዎች እና የግዢ (የወጪ) ዋጋዎች ላይ ተመስርቶ ነው። የሚገመተው የተጣራ ውጤት የተመዘገቡ ወጪዎችን ብቻ ይቀንሳል፤ ይህ መደበኛ የሂሳብ ትርፍ ስላልሆነ ታክስን፣ የተመለሱ እቃዎችን፣ ያልተከፈሉ ቀሪ ሂሳቦችን እና ሌሎች ያልተመዘገቡ ወጪዎችን ላያካትት ይችላል። <strong>የክምችት ዋጋ</strong> የሚሰላው አሁን ያለውን የእቃ ብዛት በግዢ ዋጋ በማባዛት ነው።</span></p></div></div>
 <?php require __DIR__.'/../partials/footer.php';?>

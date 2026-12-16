@@ -415,3 +415,11 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 @media(max-width:850px){.calendar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.calendar-cards{grid-template-columns:1fr;gap:10px;margin:0 0 17px}.calendar-card{padding:14px 16px}.calendar-date{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.calendar-card{transition:none}}
+
+/* Dashboard calendars: keep all three cards in one desktop row. */
+.calendar-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;width:100%!important}
+@media(max-width:700px){.calendar-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.calendar-cards{grid-template-columns:1fr!important}}
+/* Administration is intentionally kept in English as a technical area. */
+.amharic-mode [data-no-translate].nav-link span:nth-child(2){display:block!important}
+.amharic-mode [data-no-translate].nav-link em{display:none!important}

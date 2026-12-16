@@ -357,3 +357,14 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .import-file-input::file-selector-button{margin-right:8px!important;padding:6px 10px!important;border:1px solid #d3dfe4!important;border-radius:5px!important;background:#eef3f5!important;color:#174b6b!important;font-weight:700!important;cursor:pointer!important}
 .data-tools-content .import-submit{align-self:center!important;min-height:40px!important;background:#e89424!important;color:#26343b!important;font-weight:800!important;white-space:nowrap!important}
 @media(max-width:600px){.data-tools-content .import-form{flex-direction:column!important}.data-tools-content .import-file-label{min-width:0!important;width:100%!important;box-sizing:border-box!important}.data-tools-content .import-submit{width:100%!important}}
+
+/* Consistent import control placement across every data-management section */
+.data-tools .actions{display:flex!important;align-items:stretch!important;gap:12px!important;flex-wrap:wrap!important}
+.data-tools .import-form{display:flex!important;align-items:stretch!important;gap:10px!important;flex:1 1 420px!important;min-width:280px!important;padding:12px!important;border:1px solid #e3e9ec!important;border-radius:9px!important;background:#f8fafb!important}
+.data-tools .import-file-label{display:flex!important;align-items:center!important;gap:10px!important;min-width:220px!important;flex:1 1 260px!important;padding:9px 11px!important;border:1px dashed #9aabb4!important;border-radius:7px!important;background:#fff!important;cursor:pointer!important}
+.data-tools .import-file-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+.data-tools .import-file-copy strong{color:#174b6b!important;font-size:13px!important}
+.data-tools .import-file-copy small{color:#64747c!important;font-size:11px!important}
+.data-tools .import-file-input{display:block!important;max-width:100%!important;font-size:12px!important;color:#465861!important}
+.data-tools .import-submit{align-self:center!important;min-height:40px!important;background:#e89424!important;color:#26343b!important;font-weight:800!important;white-space:nowrap!important}
+@media(max-width:600px){.data-tools .actions{width:100%!important}.data-tools .import-form{width:100%!important;min-width:0!important;flex-direction:column!important;box-sizing:border-box!important}.data-tools .import-file-label{min-width:0!important;width:100%!important;box-sizing:border-box!important}.data-tools .import-submit{width:100%!important}}

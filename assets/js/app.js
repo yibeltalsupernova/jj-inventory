@@ -179,5 +179,37 @@
   var translateObserver=new MutationObserver(function(){if(!window.__jjTranslating){window.__jjTranslating=true;translatePage();window.__jjTranslating=false;}});
   function watchTranslations(){translateObserver.observe(document.body,{childList:true,subtree:true,characterData:true});}
 
+  /* Interactive dashboard sales overview */
+  function initSalesOverview(){
+    var root=document.getElementById('salesOverview');if(!root)return;
+    var data={};try{data=JSON.parse(root.getAttribute('data-series')||'{}')}catch(e){return;}
+    var period='6m',mode='revenue',chart=root.querySelector('#salesChart');
+    var totalEl=root.querySelector('#salesTotalValue'),ordersEl=root.querySelector('#salesOrderCount'),avgEl=root.querySelector('#salesAverage');
+    var fmtMoney=function(n){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ETB';};
+    function render(){
+      var rows=data[period]||[],sum=0,count=0;
+      rows.forEach(function(r){sum+=mode==='revenue'?Number(r.revenue):Number(r.orders);count+=Number(r.orders);});
+      var revenue=rows.reduce(function(a,r){return a+Number(r.revenue)},0);
+      var max=Math.max(1,...rows.map(function(r){return mode==='revenue'?Number(r.revenue):Number(r.orders)}));
+      totalEl.textContent=mode==='revenue'?fmtMoney(sum):new Intl.NumberFormat().format(sum);
+      root.querySelector('#salesTotalLabel').textContent=mode==='revenue'?'Total revenue':'Total orders';
+      ordersEl.textContent=new Intl.NumberFormat().format(count);
+      avgEl.textContent=count?fmtMoney(revenue/count):fmtMoney(0);
+      root.querySelector('#salesChartSubtitle').textContent=({ '7d':'Daily performance · Last 7 days','30d':'Daily performance · Last 30 days','6m':'Monthly performance · Last 6 months','12m':'Monthly performance · Last 12 months'})[period];
+      chart.innerHTML='';
+      if(!rows.length){chart.innerHTML='<div class="empty-chart">No sales recorded in this period.</div>';return;}
+      rows.forEach(function(r){
+        var value=mode==='revenue'?Number(r.revenue):Number(r.orders),col=document.createElement('div');col.className='sales-bar-col';
+        var label=document.createElement('div');label.className='sales-bar-tooltip';label.textContent=mode==='revenue'?fmtMoney(value):value+' orders';
+        var bar=document.createElement('div');bar.className='sales-bar';bar.style.height=Math.max(5,Math.round(value/max*128))+'px';bar.setAttribute('aria-label',r.label+': '+label.textContent);
+        var x=document.createElement('small');x.textContent=r.label;
+        col.appendChild(label);col.appendChild(bar);col.appendChild(x);chart.appendChild(col);
+      });
+    }
+    root.querySelectorAll('[data-period]').forEach(function(b){b.addEventListener('click',function(){period=b.dataset.period;root.querySelectorAll('[data-period]').forEach(function(x){x.classList.toggle('active',x===b)});render();});});
+    root.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('active',x===b)});render();});});
+    render();
+  }
+  initSalesOverview();
   applyPrefs();watchTranslations();
 })();

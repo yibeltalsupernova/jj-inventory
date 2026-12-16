@@ -1,1 +1,1 @@
-</section><footer class="app-footer"><a class="powered-link" href="app.php?page=developer">Powered by <strong>Spark Engineering And Tech Solutions</strong></a></footer></main></div><script src="assets/js/app.js?v=jilalu-accordion-v2"></script></body></html>
+</section><footer class="app-footer"><a class="powered-link" href="app.php?page=developer">Powered by <strong>Spark Engineering And Tech Solutions</strong></a></footer></main></div><script src="assets/js/app.js?v=jilalu-amharic-v1"></script></body></html>

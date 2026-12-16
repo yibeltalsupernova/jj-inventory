@@ -237,6 +237,7 @@
     "Create invoice":"ደረሰኝ መፍጠር",
     "Record purchase":"ግዢ መመዝገብ",
     "Add Part":"መለዋወጫ እቃ መጨመር",
+    "New Sale":"አዲስ ሽያጭ",
     "Adjust quantities":"ብዛት ማስተካከል",
     "System Status":"የስርዓቱ ሁኔታ",
     "Your workspace":"የስራ ቦታዎ",

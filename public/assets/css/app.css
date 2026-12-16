@@ -368,3 +368,17 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .data-tools .import-file-input{display:block!important;max-width:100%!important;font-size:12px!important;color:#465861!important}
 .data-tools .import-submit{align-self:center!important;min-height:40px!important;background:#e89424!important;color:#26343b!important;font-weight:800!important;white-space:nowrap!important}
 @media(max-width:600px){.data-tools .actions{width:100%!important}.data-tools .import-form{width:100%!important;min-width:0!important;flex-direction:column!important;box-sizing:border-box!important}.data-tools .import-file-label{min-width:0!important;width:100%!important;box-sizing:border-box!important}.data-tools .import-submit{width:100%!important}}
+
+/* Clean report print layout: supports printing and browser Save as PDF. */
+@media print{
+  body{background:#fff!important;color:#202a33!important}
+  .sidebar,.sidebar-overlay,.report-filter,.app-footer,.report-hero-icon,.btn{display:none!important}
+  .layout{display:block!important}
+  main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .report-hero{background:#fff!important;color:#174b6b!important;padding:0 0 12px!important;border-radius:0!important;box-shadow:none!important}
+  .report-hero p,.report-hero h1 small{color:#414346!important}
+  .report-metric{box-shadow:none!important;break-inside:avoid}
+  .panel,.report-metrics,.report-grid,.report-section{break-inside:avoid}
+  .table-wrap{overflow:visible!important}
+  table{font-size:10px!important}
+}

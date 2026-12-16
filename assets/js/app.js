@@ -283,7 +283,7 @@
     var data={};try{data=JSON.parse(root.getAttribute('data-series')||'{}')}catch(e){return;}
     var period='6m',mode='revenue',chart=root.querySelector('#salesChart');
     var totalEl=root.querySelector('#salesTotalValue'),ordersEl=root.querySelector('#salesOrderCount'),avgEl=root.querySelector('#salesAverage');
-    var fmtMoney=function(n){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ETB';};
+    var fmtMoney=function(n){return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+(lang==='am'?' ብር':' ETB');};
     function render(){
       var rows=data[period]||[],sum=0,count=0;
       rows.forEach(function(r){sum+=mode==='revenue'?Number(r.revenue):Number(r.orders);count+=Number(r.orders);});

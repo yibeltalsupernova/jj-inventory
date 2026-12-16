@@ -292,3 +292,23 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .sales-bar-tooltip{font-size:10px!important;line-height:1.25!important;color:#435761!important;white-space:nowrap!important;min-height:13px}
 .sales-bar-col small{font-size:10px!important;color:#52636c!important;white-space:nowrap}
 @media(max-width:600px){.top-actions{flex-wrap:wrap}.preference-toggle{padding:6px 8px!important;font-size:11px}.data-tools-content{padding:12px!important}.sales-chart{justify-content:flex-start!important}}
+
+/* Targeted restoration based on actual page markup */
+.sidebar .nav-group.accordion-panel[hidden],
+.sidebar .nav-group.accordion-panel[style*="display: none"]{display:none!important}
+.sidebar .nav-group.accordion-panel:not([hidden]){display:flex}
+.page-hero{background:linear-gradient(120deg,#173f5f,#24577a)!important;color:#fff!important}
+.page-hero .eyebrow,.page-hero h1,.page-hero h1 small,.page-hero p,.page-hero .hero-icon{color:#fff!important}
+.page-hero h1{font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.data-tools{display:block!important;padding:19px!important;border:1px solid #d9e2e6!important;border-left:4px solid #e89424!important;border-radius:11px!important;background:#fff!important}
+.data-tools>div:first-child h2{display:block!important;margin:0 0 6px!important;color:#174b6b!important;font-size:18px!important}
+.data-tools>div:first-child p{display:block!important;margin:0!important;color:#586871!important;line-height:1.55!important}
+.data-tools>.actions{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin-top:13px!important}
+.data-tools .inline-form{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+.sales-chart{display:flex!important;align-items:flex-end!important;min-height:190px!important;padding:18px 8px 6px!important;overflow-x:auto!important}
+.sales-bar-col{height:165px!important;min-height:165px!important;flex:1 0 30px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important}
+.sales-bar{display:block!important;width:min(100%,34px)!important;min-height:4px!important;border-radius:5px 5px 0 0!important;background:#174b6b!important}
+.sales-bar-col:hover .sales-bar{background:#e89424!important}
+.preference-toggle{border:1px solid #cbd6dc!important;color:#344b5a!important;background:#fff!important}
+.preference-toggle .toggle-label{color:#52636c!important}
+.preference-toggle .toggle-value{color:#174b6b!important;font-weight:800!important}

@@ -89,7 +89,7 @@
 
   document.querySelectorAll('.nav-accordion').forEach(function(btn){
     var panel=document.getElementById(btn.dataset.accordion);
-    var key='nova_accordion_v3_'+btn.dataset.accordion;
+    var key='nova_accordion_v4_'+btn.dataset.accordion;
     var hasActive=!!(panel && panel.querySelector('.nav-link.active'));
     var saved=localStorage.getItem(key);
     var open=hasActive || saved!=='off';

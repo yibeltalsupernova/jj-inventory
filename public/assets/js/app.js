@@ -114,6 +114,7 @@
     'Name':'ስም','Phone':'ስልክ','Address':'አድራሻ','Email':'ኢሜይል','Date':'ቀን','Status':'ሁኔታ','Actions':'ተግባሮች','Amount':'መጠን','Total':'ድምር','Notes':'ማስታወሻ','Save':'አስቀምጥ','Cancel':'ሰርዝ','Edit':'አስተካክል','Delete':'አጥፋ','View':'ተመልከት','Add New':'አዲስ ጨምር',
     'Language':'ቋንቋ','Help':'እገዛ','ON':'በርቷል','OFF':'ጠፍቷል'
   };
+  Object.assign(amharic,{'IN':'የገባ','In':'የገባ','in':'የገባ','OUT':'የወጣ','Out':'የወጣ','out':'የወጣ','OK':'ጥሩ','Ok':'ጥሩ','ok':'ጥሩ'});
   Object.assign(amharic,{
     "A unique stock keeping unit or manufacturer part number used to identify this spare part.":"ይህን መለዋወጫ እቃ ለመለየት የሚያገለግል ልዩ የእቃ መለያ ወይም የአምራች ክፍል ቁጥር ያስገቡ።",
     "Enter the clear name of the spare part, for example: Toyota Corolla Oil Filter.":"የመለዋወጫውን ሙሉ ስም ያስገቡ፤ ለምሳሌ፦ Toyota Corolla Oil Filter።",

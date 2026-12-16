@@ -6,6 +6,7 @@
     "php": "^8.2",
     "ext-pdo": "*",
     "ext-pdo_mysql": "*",
-    "phpoffice/phpspreadsheet": "^2.2"
+    "shuchkin/simplexlsx": "^1.1",
+    "shuchkin/simplexls": "^1.0"
   }
 }

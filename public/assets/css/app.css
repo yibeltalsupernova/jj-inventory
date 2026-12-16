@@ -396,3 +396,22 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .amharic-mode .report-am{display:inline}
 .report-hero h1 .report-am{display:none}
 .amharic-mode .report-hero h1 .report-am{display:inline}
+
+
+/* Three-calendar dashboard cards */
+.calendar-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:-7px 0 22px}
+.calendar-card{position:relative;min-width:0;overflow:hidden;padding:17px 19px 16px;border:1px solid #e0e7eb;border-radius:14px;background:#fff;box-shadow:0 4px 14px #173f5f0b;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.calendar-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #173f5f16;border-color:#c5d5de}
+.calendar-card:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:#174b6b}
+.calendar-ethiopian:before{background:#e89424}.calendar-hijri:before{background:#398b78}
+.calendar-card-top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.calendar-symbol{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#edf4f7;color:#174b6b;font-size:12px;font-weight:800;letter-spacing:.2px}
+.calendar-ethiopian .calendar-symbol{background:#fff4e5;color:#a7650c}.calendar-hijri .calendar-symbol{background:#eaf5f1;color:#28745f}
+.calendar-kicker{font-size:9px;font-weight:800;letter-spacing:1.1px;color:#82909a}
+.calendar-card h2{margin:0 0 7px;color:#40515b;font-size:12px;font-weight:700}
+.calendar-date{margin:0;color:#173f5f;font-size:clamp(16px,1.55vw,21px);font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.calendar-ethiopian .calendar-date{color:#a7650c}.calendar-hijri .calendar-date{color:#28745f}
+.calendar-note{display:block;margin-top:7px;color:#87939a;font-size:10px}
+@media(max-width:850px){.calendar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.calendar-cards{grid-template-columns:1fr;gap:10px;margin:0 0 17px}.calendar-card{padding:14px 16px}.calendar-date{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.calendar-card{transition:none}}

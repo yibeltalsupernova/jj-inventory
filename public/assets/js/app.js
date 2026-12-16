@@ -245,6 +245,7 @@
     "Deployment":"የስርዓት ማስተናገድ",
     "Database":"የመረጃ ቋት",
     "Currency":"ገንዘብ አይነት",
+    "ETB":"ብር",
     "Access":"የመዳረሻ ፈቃድ"
   });
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});

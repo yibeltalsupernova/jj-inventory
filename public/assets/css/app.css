@@ -344,3 +344,16 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
  .sales-periods,.sales-modes{overflow:visible!important;flex:0 0 auto!important}
  .sales-modes{margin-left:4px!important}
 }
+
+
+/* Clear, task-oriented product import control */
+.data-tools-content .import-form{display:flex!important;align-items:stretch!important;gap:10px!important;padding:12px!important;border:1px solid #e3e9ec!important;border-radius:9px!important;background:#f8fafb!important}
+.data-tools-content .import-file-label{display:flex!important;align-items:center!important;gap:10px!important;min-width:250px!important;flex:1 1 280px!important;padding:9px 11px!important;border:1px dashed #9aabb4!important;border-radius:7px!important;background:#fff!important;cursor:pointer!important}
+.import-step{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:27px!important;height:27px!important;flex:0 0 27px!important;border-radius:50%!important;background:#174b6b!important;color:#fff!important;font-size:13px!important;font-weight:800!important}
+.import-file-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+.import-file-copy strong{color:#174b6b!important;font-size:13px!important}
+.import-file-copy small{color:#64747c!important;font-size:11px!important}
+.import-file-input{display:block!important;max-width:100%!important;font-size:12px!important;color:#465861!important}
+.import-file-input::file-selector-button{margin-right:8px!important;padding:6px 10px!important;border:1px solid #d3dfe4!important;border-radius:5px!important;background:#eef3f5!important;color:#174b6b!important;font-weight:700!important;cursor:pointer!important}
+.data-tools-content .import-submit{align-self:center!important;min-height:40px!important;background:#e89424!important;color:#26343b!important;font-weight:800!important;white-space:nowrap!important}
+@media(max-width:600px){.data-tools-content .import-form{flex-direction:column!important}.data-tools-content .import-file-label{min-width:0!important;width:100%!important;box-sizing:border-box!important}.data-tools-content .import-submit{width:100%!important}}

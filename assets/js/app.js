@@ -159,13 +159,23 @@
   });
   Object.assign(amharic,{'Recent monthly performance':'የቅርብ ወራት አፈጻጸም','Daily performance · Last 7 days':'የዕለታዊ አፈጻጸም · ያለፉት 7 ቀናት','Daily performance · Last 30 days':'የዕለታዊ አፈጻጸም · ያለፉት 30 ቀናት','Monthly performance · Last 6 months':'ወርሃዊ አፈጻጸም · ያለፉት 6 ወራት','Monthly performance · Last 12 months':'ወርሃዊ አፈጻጸም · ያለፉት 12 ወራት','Revenue':'ገቢ','Orders':'ትዕዛዞች','Total revenue':'ጠቅላላ ገቢ','Total orders':'ጠቅላላ ትዕዛዞች','Transactions':'ግብይቶች','Average sale':'አማካይ ሽያጭ','View transactions':'ግብይቶችን ይመልከቱ','Based on completed sales in the selected period.':'በተመረጠው ጊዜ ውስጥ በተጠናቀቁ ሽያጮች ላይ የተመሰረተ።','No sales recorded in this period.':'በዚህ ጊዜ ውስጥ ምንም ሽያጭ አልተመዘገበም።'});
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
-  function translateValue(value,toAm){var trimmed=value.trim();var dict=toAm?amharic:english;if(!dict[trimmed])return value;return value.replace(trimmed,dict[trimmed]);}
+  function translateValue(value,toAm){
+    if(!value)return value;
+    var dict=toAm?amharic:english, result=value;
+    Object.keys(dict).sort(function(a,b){return b.length-a.length;}).forEach(function(key){
+      if(!key)return;
+      var escaped=key.replace(/[.*+?^${}()|[\]\\]/g,'\\function translateValue(value,toAm){var trimmed=value.trim();var dict=toAm?amharic:english;if(!dict[trimmed])return value;return value.replace(trimmed,dict[trimmed]);}');
+      var re=new RegExp('(^|[^A-Za-z0-9])('+escaped+')(?=$|[^A-Za-z0-9])','g');
+      result=result.replace(re,function(match,before){return before+dict[key];});
+    });
+    return result;
+  }
   function translatePage(){
     var toAm=lang==='am';
-    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(p.tagName)||p.closest('[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(p.tagName)||p.closest('[contenteditable="true"]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(n){var next=translateValue(n.nodeValue,toAm);if(next!==n.nodeValue)n.nodeValue=next;});
-    document.querySelectorAll('input[placeholder],textarea[placeholder],[title]').forEach(function(el){['placeholder','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var next=translateValue(v,toAm);if(next!==v)el.setAttribute(a,next);}});});
+    document.querySelectorAll('input[placeholder],textarea[placeholder],[title],button[value],input[type=button][value],input[type=submit][value]').forEach(function(el){['placeholder','title','value'].forEach(function(a){var v=el.getAttribute(a);if(v){var next=translateValue(v,toAm);if(next!==v)el.setAttribute(a,next);}});});
     var title=document.querySelector('.shophead small');if(title&&toAm&&title.textContent.trim().toLowerCase()==='admin')title.textContent='አስተዳዳሪ';else if(title&&!toAm&&title.textContent.trim()==='አስተዳዳሪ')title.textContent='admin';
   }
   var translateObserver=new MutationObserver(function(){if(!window.__jjTranslating){window.__jjTranslating=true;translatePage();window.__jjTranslating=false;}});

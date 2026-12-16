@@ -157,7 +157,8 @@
     "Search by SKU, product name or barcode.":"በእቃ መለያ ቁጥር፣ በእቃ ስም ወይም በባርኮድ ይፈልጉ።",
     "Enter the quantity physically counted for this product. The system compares it with the recorded quantity.":"ለዚህ እቃ በአካል የቆጠሩትን ብዛት ያስገቡ። ስርዓቱ ከተመዘገበው ብዛት ጋር ያነጻጽራል።"
   });
-  Object.assign(amharic,{'Recent monthly performance':'የቅርብ ወራት አፈጻጸም','Daily performance · Last 7 days':'የዕለታዊ አፈጻጸም · ያለፉት 7 ቀናት','Daily performance · Last 30 days':'የዕለታዊ አፈጻጸም · ያለፉት 30 ቀናት','Monthly performance · Last 6 months':'ወርሃዊ አፈጻጸም · ያለፉት 6 ወራት','Monthly performance · Last 12 months':'ወርሃዊ አፈጻጸም · ያለፉት 12 ወራት','Revenue':'ገቢ','Orders':'ትዕዛዞች','Total revenue':'ጠቅላላ ገቢ','Total orders':'ጠቅላላ ትዕዛዞች','Transactions':'ግብይቶች','Average sale':'አማካይ ሽያጭ','View transactions':'ግብይቶችን ይመልከቱ','Based on completed sales in the selected period.':'በተመረጠው ጊዜ ውስጥ በተጠናቀቁ ሽያጮች ላይ የተመሰረተ።','No sales recorded in this period.':'በዚህ ጊዜ ውስጥ ምንም ሽያጭ አልተመዘገበም።'});\n  var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
+  Object.assign(amharic,{'Recent monthly performance':'የቅርብ ወራት አፈጻጸም','Daily performance · Last 7 days':'የዕለታዊ አፈጻጸም · ያለፉት 7 ቀናት','Daily performance · Last 30 days':'የዕለታዊ አፈጻጸም · ያለፉት 30 ቀናት','Monthly performance · Last 6 months':'ወርሃዊ አፈጻጸም · ያለፉት 6 ወራት','Monthly performance · Last 12 months':'ወርሃዊ አፈጻጸም · ያለፉት 12 ወራት','Revenue':'ገቢ','Orders':'ትዕዛዞች','Total revenue':'ጠቅላላ ገቢ','Total orders':'ጠቅላላ ትዕዛዞች','Transactions':'ግብይቶች','Average sale':'አማካይ ሽያጭ','View transactions':'ግብይቶችን ይመልከቱ','Based on completed sales in the selected period.':'በተመረጠው ጊዜ ውስጥ በተጠናቀቁ ሽያጮች ላይ የተመሰረተ።','No sales recorded in this period.':'በዚህ ጊዜ ውስጥ ምንም ሽያጭ አልተመዘገበም።'});
+  var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){var trimmed=value.trim();var dict=toAm?amharic:english;if(!dict[trimmed])return value;return value.replace(trimmed,dict[trimmed]);}
   function translatePage(){
     var toAm=lang==='am';

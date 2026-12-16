@@ -31,10 +31,10 @@ function excel_rows($file){
         fclose($fh);
         return $rows;
     }
-    if(!class_exists(\\PhpOffice\\PhpSpreadsheet\\IOFactory::class)){
+    if(!class_exists(\PhpOffice\PhpSpreadsheet\IOFactory::class)){
         throw new RuntimeException('Excel import is not installed on this deployment. Please try CSV or contact the system administrator.');
     }
-    $reader=\\PhpOffice\\PhpSpreadsheet\\IOFactory::createReaderForFile($tmp);
+    $reader=\PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile($tmp);
     $reader->setReadDataOnly(true);
     $spreadsheet=$reader->load($tmp);
     $sheet=$spreadsheet->getActiveSheet();

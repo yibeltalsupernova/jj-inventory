@@ -2,7 +2,8 @@
   window.toggleSidebar=function(){document.getElementById('side').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('show')};
   window.closeSidebar=function(){document.getElementById('side').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('show')};
   var lang=localStorage.getItem('nova_lang')||'en', helpOn=localStorage.getItem('nova_help')!=='off';
-  function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt){lt.setAttribute('aria-pressed',lang==='am'?'true':'false');var lv=lt.querySelector('.toggle-value');if(lv)lv.textContent=lang==='am'?'አማ':'EN';lt.classList.toggle('is-on',lang==='am');}translatePage();var ht=document.getElementById('helpToggle');if(ht){ht.setAttribute('aria-pressed',helpOn?'true':'false');var hv=ht.querySelector('.toggle-value');if(hv)hv.textContent=helpOn?'ON':'OFF';ht.classList.toggle('is-on',helpOn);}}
+  function updateDashboardDate(){var el=document.getElementById('dashboardDate');if(!el)return;var raw=el.getAttribute('data-gregorian')||'';var date=new Date(raw+'T12:00:00');if(isNaN(date.getTime()))return;try{el.textContent=lang==='am'?new Intl.DateTimeFormat('am-ET-u-ca-ethiopic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date)+' ዓ.ም.':new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(date);}catch(e){}}
+  function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt){lt.setAttribute('aria-pressed',lang==='am'?'true':'false');var lv=lt.querySelector('.toggle-value');if(lv)lv.textContent=lang==='am'?'አማ':'EN';lt.classList.toggle('is-on',lang==='am');}translatePage();updateDashboardDate();var ht=document.getElementById('helpToggle');if(ht){ht.setAttribute('aria-pressed',helpOn?'true':'false');var hv=ht.querySelector('.toggle-value');if(hv)hv.textContent=helpOn?'ON':'OFF';ht.classList.toggle('is-on',helpOn);}}
   function bindPreferenceToggles(){
     var lt=document.getElementById('languageToggle'),ht=document.getElementById('helpToggle');
     if(lt&&!lt.dataset.bound){lt.dataset.bound='1';lt.addEventListener('click',function(ev){ev.preventDefault();lang=lang==='en'?'am':'en';localStorage.setItem('nova_lang',lang);applyPrefs();});}
@@ -238,6 +239,7 @@
     "Record purchase":"ግዢ መመዝገብ",
     "Add Part":"መለዋወጫ እቃ መጨመር",
     "New Sale":"አዲስ ሽያጭ",
+    "Good day":"እንኳን ደህና መጡ",
     "Adjust quantities":"ብዛት ማስተካከል",
     "System Status":"የስርዓቱ ሁኔታ",
     "Your workspace":"የስራ ቦታዎ",

@@ -333,3 +333,14 @@ input,select,textarea{font-size:14px!important;color:#263238!important}
 .sales-modes{justify-content:flex-end!important}
 .sales-period.active,.sales-mode.active{background:#174b6b!important;border-color:#174b6b!important;color:#fff!important}
 @media(max-width:520px){.sales-chart-toolbar{grid-template-columns:1fr!important;gap:8px!important}.sales-modes{justify-content:flex-start!important}.sales-periods,.sales-modes{overflow-x:auto!important;padding-bottom:3px!important}.data-tools-content .inline-form{width:100%!important}.data-tools-content input[type=file]{max-width:100%!important}}
+
+/* Keep Sales Overview controls aligned without wrapping individual buttons */
+.sales-chart-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;min-width:0!important}
+.sales-periods,.sales-modes{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:4px!important;min-width:0!important;white-space:nowrap!important}
+.sales-period,.sales-mode{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;padding:6px 8px!important;min-width:34px!important;line-height:1.2!important}
+.sales-modes{margin-left:auto!important}
+@media(max-width:600px){
+ .sales-chart-toolbar{overflow-x:auto!important;justify-content:flex-start!important;padding-bottom:4px!important}
+ .sales-periods,.sales-modes{overflow:visible!important;flex:0 0 auto!important}
+ .sales-modes{margin-left:4px!important}
+}

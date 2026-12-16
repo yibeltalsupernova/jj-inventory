@@ -158,6 +158,47 @@
     "Enter the quantity physically counted for this product. The system compares it with the recorded quantity.":"ለዚህ እቃ በአካል የቆጠሩትን ብዛት ያስገቡ። ስርዓቱ ከተመዘገበው ብዛት ጋር ያነጻጽራል።"
   });
   Object.assign(amharic,{'Recent monthly performance':'የቅርብ ወራት አፈጻጸም','Daily performance · Last 7 days':'የዕለታዊ አፈጻጸም · ያለፉት 7 ቀናት','Daily performance · Last 30 days':'የዕለታዊ አፈጻጸም · ያለፉት 30 ቀናት','Monthly performance · Last 6 months':'ወርሃዊ አፈጻጸም · ያለፉት 6 ወራት','Monthly performance · Last 12 months':'ወርሃዊ አፈጻጸም · ያለፉት 12 ወራት','Revenue':'ገቢ','Orders':'ትዕዛዞች','Total revenue':'ጠቅላላ ገቢ','Total orders':'ጠቅላላ ትዕዛዞች','Transactions':'ግብይቶች','Average sale':'አማካይ ሽያጭ','View transactions':'ግብይቶችን ይመልከቱ','Based on completed sales in the selected period.':'በተመረጠው ጊዜ ውስጥ በተጠናቀቁ ሽያጮች ላይ የተመሰረተ።','No sales recorded in this period.':'በዚህ ጊዜ ውስጥ ምንም ሽያጭ አልተመዘገበም።'});
+
+  // User-approved contextual terminology for JILALU Spare Parts.
+  Object.assign(amharic,{
+    'Dashboard':'ዳሽቦርድ',
+    'Products':'ምርቶች',
+    'Inventory':'የዕቃ ክምችት',
+    'Stock':'ክምችት',
+    'Stock Units':'ክምችቶች',
+    'Purchases':'ግዢዎች',
+    'Suppliers':'አቅራቢዎች',
+    'Customers':'ደንበኞች',
+    'Stock Count':'የዕቃ ቆጠራ',
+    'Expenses':'ወጪዎች',
+    'Reports':'ሪፖርቶች',
+    'Revenue':'ገቢ',
+    'Profit':'ትርፍ',
+    'Low Stock':'ዝቅተኛ ክምችት',
+    'Low Stock Items':'ዝቅተኛ ክምችት ያላቸው እቃዎች',
+    'Inventory Value':'የዕቃ ክምችት ዋጋ',
+    'Inventory Cost Value':'የዕቃ ክምችት ዋጋ',
+    'Vehicle Compatibility':'የተሽከርካሪ ተስማሚነት',
+    'Warehouse':'መጋዘን',
+    'Storage Room':'የዕቃ ማከማቻ',
+    'Storage Rooms':'የዕቃ ማከማቻ',
+    'Import':'ዳታ ማስገባት',
+    'Export':'ዳታ ማውጣት',
+    'Audit Logs':'የእንቅስቃሴ መዝገብ',
+    'Backup & Restore':'ምትክ እና መመለሻ',
+    'POS Sales':'ሽያጭ',
+    'Sales':'ሽያጭ',
+    'Sales Overview':'የሽያጭ አጠቃላይ እይታ',
+    'Sales History':'የሽያጭ ታሪክ',
+    'Sales Report':'የሽያጭ ሪፖርት',
+    'Sales Revenue':'የሽያጭ ገቢ',
+    'Total Sales':'ጠቅላላ ሽያጭ',
+    'Total revenue':'ጠቅላላ ገቢ',
+    'Total orders':'ጠቅላላ ትዕዛዞች',
+    'Average Sale':'አማካይ የሽያጭ መጠን',
+    'Average sale':'አማካይ የሽያጭ መጠን'
+  });
+
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){
     if(!value)return value;

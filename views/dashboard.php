@@ -20,7 +20,7 @@ foreach(['7d'=>['6 DAY','%d %b'],'30d'=>['29 DAY','%d %b'],'6m'=>['5 MONTH','%b'
   }
   $salesChartData[$period]=array_map(fn($row)=>['label'=>$row['label'],'revenue'=>(float)$row['revenue'],'orders'=>(int)$row['orders']],$rows);
 }
-$monthly=$pdo->query("SELECT DATE_FORMAT(created_at,'%b') label, COALESCE(SUM(total),0) amount FROM sales WHERE created_at>=DATE_SUB(CURDATE(),INTERVAL 5 MONTH) GROUP BY YEAR(created_at),MONTH(created_at) ORDER BY YEAR(created_at),MONTH(created_at)")->fetchAll();
+$monthly=$pdo->query("SELECT DATE_FORMAT(MIN(created_at),'%b') label, COALESCE(SUM(total),0) amount FROM sales WHERE created_at>=DATE_SUB(CURDATE(),INTERVAL 5 MONTH) GROUP BY YEAR(created_at),MONTH(created_at) ORDER BY YEAR(created_at),MONTH(created_at)")->fetchAll();
 $top=$pdo->query("SELECT p.name, SUM(si.quantity) qty FROM sale_items si JOIN products p ON p.id=si.product_id JOIN sales s ON s.id=si.sale_id WHERE s.created_at>=DATE_SUB(CURDATE(),INTERVAL 30 DAY) GROUP BY p.id,p.name ORDER BY qty DESC LIMIT 5")->fetchAll();
 $bestDay=$pdo->query("SELECT p.name,SUM(si.quantity) qty FROM sale_items si JOIN products p ON p.id=si.product_id JOIN sales s ON s.id=si.sale_id WHERE DATE(s.created_at)=CURDATE() GROUP BY p.id,p.name ORDER BY qty DESC LIMIT 1")->fetch();
 $bestWeek=$pdo->query("SELECT p.name,SUM(si.quantity) qty FROM sale_items si JOIN products p ON p.id=si.product_id JOIN sales s ON s.id=si.sale_id WHERE YEARWEEK(s.created_at,1)=YEARWEEK(CURDATE(),1) GROUP BY p.id,p.name ORDER BY qty DESC LIMIT 1")->fetch();

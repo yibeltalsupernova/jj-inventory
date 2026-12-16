@@ -11,7 +11,7 @@ $pendingCountRows=$pdo->query("SELECT sc.id,sc.count_date,w.name warehouse,u.nam
 $recent=$pdo->query("SELECT sm.*,p.sku,p.name FROM stock_movements sm JOIN products p ON p.id=sm.product_id ORDER BY sm.id DESC LIMIT 8")->fetchAll();
 $salesChartData=[];
 foreach(['7d'=>['6 DAY','%d %b'],'30d'=>['29 DAY','%d %b'],'6m'=>['5 MONTH','%b'],'12m'=>['11 MONTH','%b %y']] as $period=>$cfg){
-  $stmt=$pdo->query("SELECT DATE_FORMAT(created_at,'".$cfg[1]."') label, COALESCE(SUM(total),0) revenue, COUNT(*) orders FROM sales WHERE created_at>=DATE_SUB(CURDATE(),INTERVAL ".$cfg[0].") GROUP BY DATE(created_at)".(in_array($period,['6m','12m'],true)?" ORDER BY DATE(created_at)":" ORDER BY DATE(created_at)"));
+  $stmt=$pdo->query("SELECT DATE_FORMAT(MIN(created_at),'".$cfg[1]."') label, COALESCE(SUM(total),0) revenue, COUNT(*) orders FROM sales WHERE created_at>=DATE_SUB(CURDATE(),INTERVAL ".$cfg[0].") GROUP BY DATE(created_at)".(in_array($period,['6m','12m'],true)?" ORDER BY DATE(created_at)":" ORDER BY DATE(created_at)"));
   $rows=$stmt->fetchAll();
   if(in_array($period,['6m','12m'],true)){
     $monthlyRows=[];

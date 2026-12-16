@@ -79,33 +79,19 @@
 
   document.querySelectorAll('.nav-accordion').forEach(function(btn){
     var panel=document.getElementById(btn.dataset.accordion);
-    var key='nova_accordion_v2_'+btn.dataset.accordion;
+    var key='nova_accordion_v3_'+btn.dataset.accordion;
     var hasActive=!!(panel && panel.querySelector('.nav-link.active'));
     var saved=localStorage.getItem(key);
-    /* Keep the sidebar compact on Dashboard; only the active page group opens by default. */
     var open=hasActive || saved==='on';
-    function render(){btn.classList.toggle('collapsed',!open);btn.setAttribute('aria-expanded',open?'true':'false');btn.querySelector('b').textContent=open?'⌄':'›';if(panel){panel.classList.toggle('is-collapsed',!open);panel.hidden=!open;}}
-    btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render()});
-    btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}});
+    function render(){
+      btn.classList.toggle('collapsed',!open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      var arrow=btn.querySelector('b');if(arrow)arrow.textContent=open?'⌄':'›';
+      if(panel){panel.hidden=!open;panel.style.display=open?'flex':'none';}
+    }
+    btn.addEventListener('click',function(){open=!open;localStorage.setItem(key,open?'on':'off');render();});
     render();
   });
-  document.querySelectorAll('.data-tools').forEach(function(box,i){
-    if(box.dataset.accordionReady)return;
-    box.dataset.accordionReady='1';
-    var original=Array.from(box.children);
-    var head=document.createElement('button');
-    head.type='button'; head.className='data-tools-toggle';
-    head.innerHTML='<span>⇅</span><span>Data Management</span><b>⌄</b>';
-    var content=document.createElement('div'); content.className='data-tools-content';
-    original.forEach(function(child){content.appendChild(child);});
-    box.replaceChildren(head,content);
-    var open=localStorage.getItem('nova_data_tools_'+i)==='on';
-    function render(){head.classList.toggle('collapsed',!open);content.hidden=!open;}
-    head.addEventListener('click',function(){open=!open;localStorage.setItem('nova_data_tools_'+i,open?'on':'off');render();});
-    render();
-  });
-
-
   /* English -> Amharic UI dictionary. Applied to existing and dynamically added page content. */
   var amharic={
     'Dashboard':'ዳሽቦርድ','Daily Operations':'ዕለታዊ ኦፕሬሽኖች','Business Management':'የንግድ አስተዳደር','Analysis':'ትንተና','Administration':'አስተዳደር',

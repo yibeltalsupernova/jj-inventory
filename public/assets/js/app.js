@@ -199,6 +199,32 @@
     'Average sale':'አማካይ የሽያጭ መጠን'
   });
 
+  // Complete dashboard metric-card translations (keep each description fully Amharic).
+  Object.assign(amharic,{
+    "Today's":"የዛሬ",
+    "Active spare parts · View products":"ንቁ የመለዋወጫ እቃዎች · ምርቶችን ይመልከቱ",
+    "Across all warehouses · View inventory":"በሁሉም ማከማቻዎች ያለው ክምችት · ክምችቱን ይመልከቱ",
+    "At purchase cost · View inventory":"በግዢ ዋጋ የተሰላ · ክምችቱን ይመልከቱ",
+    "Needs attention · Review stock":"ትኩረት የሚሻ · ክምችቱን ይፈትሹ",
+    "Revenue today · View sales":"የዛሬ ገቢ · ሽያጮችን ይመልከቱ",
+    "Today's estimated profit · View reports":"የዛሬ ግምታዊ ትርፍ · ሪፖርቶችን ይመልከቱ",
+    "Active spare parts":"ንቁ የመለዋወጫ እቃዎች",
+    "Across all warehouses":"በሁሉም ማከማቻዎች",
+    "At purchase cost":"በግዢ ዋጋ የተሰላ",
+    "Needs attention":"ትኩረት የሚሻ",
+    "Review stock":"ክምችቱን ይፈትሹ",
+    "Revenue today":"የዛሬ ገቢ",
+    "Today's estimated profit":"የዛሬ ግምታዊ ትርፍ",
+    "View products":"ምርቶችን ይመልከቱ",
+    "View inventory":"ክምችቱን ይመልከቱ",
+    "View sales":"ሽያጮችን ይመልከቱ",
+    "View reports":"ሪፖርቶችን ይመልከቱ",
+    "products":"ምርቶች",
+    "inventory":"ክምችት",
+    "sales":"ሽያጭ",
+    "reports":"ሪፖርቶች",
+    "stock":"ክምችት"
+  });
   var english={};Object.keys(amharic).forEach(function(k){english[amharic[k]]=k;});
   function translateValue(value,toAm){
     if(!value)return value;

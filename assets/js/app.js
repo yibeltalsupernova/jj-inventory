@@ -3,7 +3,12 @@
   window.closeSidebar=function(){document.getElementById('side').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('show')};
   var lang=localStorage.getItem('nova_lang')||'en', helpOn=localStorage.getItem('nova_help')!=='off';
   function applyPrefs(){document.body.classList.toggle('help-hidden',!helpOn);document.body.classList.toggle('amharic-mode',lang==='am');var lt=document.getElementById('languageToggle');if(lt){lt.setAttribute('aria-pressed',lang==='am'?'true':'false');var lv=lt.querySelector('.toggle-value');if(lv)lv.textContent=lang==='am'?'አማ':'EN';lt.classList.toggle('is-on',lang==='am');}translatePage();var ht=document.getElementById('helpToggle');if(ht){ht.setAttribute('aria-pressed',helpOn?'true':'false');var hv=ht.querySelector('.toggle-value');if(hv)hv.textContent=helpOn?'ON':'OFF';ht.classList.toggle('is-on',helpOn);}}
-  document.addEventListener('click',function(e){if(e.target.closest('#languageToggle')){lang=lang==='en'?'am':'en';localStorage.setItem('nova_lang',lang);applyPrefs()}if(e.target.closest('#helpToggle')){helpOn=!helpOn;localStorage.setItem('nova_help',helpOn?'on':'off');applyPrefs()}if(e.target.closest('.sidebar .nav-link')&&window.innerWidth<=850)closeSidebar()});
+  function bindPreferenceToggles(){
+    var lt=document.getElementById('languageToggle'),ht=document.getElementById('helpToggle');
+    if(lt&&!lt.dataset.bound){lt.dataset.bound='1';lt.addEventListener('click',function(ev){ev.preventDefault();lang=lang==='en'?'am':'en';localStorage.setItem('nova_lang',lang);applyPrefs();});}
+    if(ht&&!ht.dataset.bound){ht.dataset.bound='1';ht.addEventListener('click',function(ev){ev.preventDefault();helpOn=!helpOn;localStorage.setItem('nova_help',helpOn?'on':'off');applyPrefs();});}
+  }
+  document.addEventListener('click',function(e){if(e.target.closest('.sidebar .nav-link')&&window.innerWidth<=850)closeSidebar()});
 
   document.querySelectorAll('.alert').forEach(function(x){setTimeout(function(){x.remove()},5000)});
 
@@ -197,5 +202,5 @@
     render();
   }
   initSalesOverview();
-  applyPrefs();watchTranslations();
+  bindPreferenceToggles();applyPrefs();watchTranslations();
 })();

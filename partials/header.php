@@ -1,7 +1,7 @@
 <?php require_once __DIR__.'/../config/config.php';auth();$current_page=$_GET['page']??'dashboard';?>
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?=e($title??brand_name())?></title><link rel="stylesheet" href="assets/css/app.css?v=jilalu-amharic-only-v4"></head>
+<title><?=e($title??brand_name())?></title><link rel="stylesheet" href="assets/css/app.css?v=jilalu-amharic-only-v5"></head>
 <body><div class="layout"><div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <aside class="sidebar" id="side">
   <div class="brand"><?php if(brand_logo()):?><img src="<?=e(brand_logo())?>"><?php else:?>⚙<?php endif;?><span><?=e(brand_name())?></span><button class="sidebar-close" onclick="closeSidebar()">×</button></div>
@@ -34,8 +34,8 @@
   </nav>
 
   <?php if(admin()):?>
-  <button class="nav-accordion" type="button" data-accordion="adminTools" aria-expanded="true"><span>⚙</span><span>Administration</span><b>⌄</b></button>
-  <nav class="nav-group accordion-panel" id="adminTools">
+  <button class="nav-accordion" type="button" data-no-translate data-accordion="adminTools" aria-expanded="true"><span>⚙</span><span>Administration</span><b>⌄</b></button>
+  <nav class="nav-group accordion-panel" id="adminTools" data-no-translate>
     <a class="nav-link <?= $current_page==='users'?'active':''?>" href="app.php?page=users"><span>🔐</span><span>User Management</span><em>ተጠቃሚዎች</em></a>
     <a class="nav-link <?= $current_page==='audit'?'active':''?>" href="app.php?page=audit"><span>🛡</span><span>Audit Logs</span><em>የኦዲት መዝገብ</em></a>
     <a class="nav-link <?= $current_page==='backup'?'active':''?>" href="app.php?page=backup"><span>💾</span><span>Backup &amp; Restore</span><em>ምትክ እና መመለሻ</em></a>

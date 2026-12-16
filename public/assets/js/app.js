@@ -92,7 +92,7 @@
     var key='nova_accordion_v3_'+btn.dataset.accordion;
     var hasActive=!!(panel && panel.querySelector('.nav-link.active'));
     var saved=localStorage.getItem(key);
-    var open=hasActive || saved==='on';
+    var open=hasActive || saved!=='off';
     function render(){
       btn.classList.toggle('collapsed',!open);
       btn.setAttribute('aria-expanded',open?'true':'false');
